@@ -114,7 +114,7 @@
     <h2 id="sec-summary">Executive summary</h2>
     <p><strong>Nytel is the OS of trials:</strong> one local-first desktop workbench that sits on top of a team’s existing tools, such as local folders, email and cloud drives, and later eTMF, EDC and CTMS. Daily trial work happens in Nytel, so trial state comes from the work itself rather than from manual trackers.</p>
     <p>The workbench compiles unstructured trial documents into structured, reviewable representations: <strong>SOP-IR</strong> for SOPs and <strong>USDMX</strong> for protocols. People review each compiled document beside its source, accept, reject or comment, and Nytel revises it. Checks then run in code against the reviewed rules, with citations to the PDF pages they rely on. Nytel prepares proposals and drafts only; people review, approve and send them from their own mail. A tamper-evident, hash-chained audit trail records compilations, reviews, approvals, runs and downloads.</p>
-    <p><strong>Status.</strong> Built and tested on synthetic and public data: the local-first desktop workbench; SOP-IR compilation with a visual review loop; start-up packet QC and a site activation workbench; a protocol-to-EDC engine (workbench UI integration in progress); grounded trial chat; a controlled model gateway; and the hash-chained audit trail. Nytel works alongside eTMF, EDC and CTMS and does not replace them. Partners: PCCTC (Prostate Cancer Clinical Trials Consortium) and POETIC (Pediatric Oncology Experimental Therapeutics Investigators’ Consortium).</p>
+    <p><strong>Status.</strong> Built and tested on synthetic and public data: the local-first desktop workbench; SOP-IR compilation with a visual review loop; start-up packet QC and a site activation workbench; a protocol-to-EDC engine; grounded trial chat; a controlled model gateway; and the hash-chained audit trail. Nytel works alongside eTMF, EDC and CTMS and does not replace them. Partners: PCCTC (Prostate Cancer Clinical Trials Consortium) and POETIC (Pediatric Oncology Experimental Therapeutics Investigators’ Consortium).</p>
 
     <h2 id="sec-definitions">Definitions</h2>
     <dl class="defs">
@@ -149,7 +149,7 @@
     <h3 id="sec-sop-ir">SOP-IR and the review loop</h3>
     <p>Nytel imports SOP folders and detects changed files by their SHA-256 hash. It compiles SOP PDFs into executable SOP-IR graphs. The reviewer sees the graph beside the PDF, with source boxes linking each part of the graph to the text it came from, and responds with accept, reject or a comment. Nytel revises the graph from that feedback, and the reviewer can record an internal approval. Internal approval is an internal record only; it is not a 21 CFR Part 11 electronic signature.</p>
     <h3 id="sec-usdmx">Protocols and USDMX</h3>
-    <p>The protocol-to-EDC engine reads a protocol PDF and extracts the schedule of activities, forms, fields and edit-check rules into CDISC USDM 4.0 / USDMX, CDISC ODM 1.3.2 and an Excel workbook. It uses two independent readers and code-checked retry loops, and cached replays make runs repeatable. Integrating this engine into the desktop workbench UI is in progress.</p>
+    <p>The protocol-to-EDC engine reads a protocol PDF and extracts the schedule of activities, forms, fields and edit-check rules into CDISC USDM 4.0 / USDMX, CDISC ODM 1.3.2 and an Excel workbook. It uses two independent readers and code-checked retry loops, and cached replays make runs repeatable.</p>
     <h3 id="sec-models">Models read, code checks</h3>
     <p>Language models read documents and draft text. Checks against reviewed SOP-IR rules run in code, so each result can be traced to the rule and the cited page. Uncertain findings go to a person.</p>
     <h3 id="sec-gateway">Controlled model gateway</h3>
@@ -158,13 +158,13 @@
     <h2 id="sec-built">What the Workbench Does Today</h2>
     <div class="table-scroll" role="region" aria-label="Table 2: Built today and roadmap" tabindex="0">
      <table id="tbl-built">
-      <caption><span class="tn">Table 2:</span> Built today, in progress, and roadmap.</caption>
+      <caption><span class="tn">Table 2:</span> Built today and roadmap.</caption>
       <thead><tr><th scope="col">Area</th><th scope="col">Status</th><th scope="col">What it covers</th></tr></thead>
       <tbody>
        <tr><td><strong>Local-first desktop workbench</strong></td><td>Built</td><td>SOPs, site activation and packet QC, protocol-to-EDC, and trial chat in one window, without replacing eTMF, EDC or CTMS.</td></tr>
        <tr><td><strong>SOP-IR compilation and review loop</strong></td><td>Built</td><td>SOP folder import with SHA-256 change detection; SOP PDFs compiled into SOP-IR graphs; graph reviewed beside the PDF; accept, reject, comment, revise; internal approval.</td></tr>
        <tr><td><strong>Start-up packet QC and site activation</strong></td><td>Built</td><td>Packets ingested from local folders and read-only cloud drives (Dropbox, Box); documents split and classified; evidence-backed checks against SOP-IR rules with PDF citations; findings triaged; site readiness tracked; draft site requests generated.</td></tr>
-       <tr><td><strong>Protocol-to-EDC engine</strong></td><td>Built; workbench UI in progress</td><td>Schedule of activities, forms, fields and edit-check rules extracted into CDISC USDM 4.0 / USDMX, ODM 1.3.2 and an Excel workbook.</td></tr>
+       <tr><td><strong>Protocol-to-EDC engine</strong></td><td>Built</td><td>Schedule of activities, forms, fields and edit-check rules extracted into CDISC USDM 4.0 / USDMX, ODM 1.3.2 and an Excel workbook.</td></tr>
        <tr><td><strong>Grounded trial chat</strong></td><td>Built</td><td>Questions answered over trial state and SOPs; reads and proposes only.</td></tr>
        <tr><td><strong>Controlled model gateway</strong></td><td>Built</td><td>Customer model gateways and AWS Bedrock; logs file hashes, never document contents.</td></tr>
        <tr><td><strong>Hash-chained audit trail</strong></td><td>Built</td><td>Tamper-evident record of compilations, reviews, approvals, runs and downloads.</td></tr>

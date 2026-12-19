@@ -12,7 +12,7 @@
 - Local-first desktop workbench: SOPs, site activation and packet QC, protocol-to-EDC, and trial chat in one window, without replacing eTMF, EDC or CTMS.
 - SOP-IR compilation and review loop: SOP PDFs compiled into executable SOP-IR graphs; review the graph beside the PDF with source boxes, accept, reject or comment, revise, and record internal approval.
 - Start-up packet QC and site activation: Packets from local folders and read-only cloud drives, split and classified, checked against SOP-IR rules with PDF citations; findings triaged, site readiness tracked, draft site requests generated.
-- Protocol-to-EDC engine: Schedule of activities, forms, fields and edit checks extracted into CDISC USDM 4.0 / USDMX, ODM 1.3.2 and an Excel workbook (workbench UI integration in progress).
+- Protocol-to-EDC engine: Schedule of activities, forms, fields and edit checks extracted into CDISC USDM 4.0 / USDMX, ODM 1.3.2 and an Excel workbook.
 - Grounded trial chat: Questions answered over trial state and SOPs; reads and proposes only.
 - Controlled model gateway: Supports a customer's own model gateway and AWS Bedrock; logs file hashes, never document contents.
 - Hash-chained audit trail: Tamper-evident log of compilations, reviews, approvals, runs and downloads.
@@ -25,8 +25,7 @@
 - 4. Logging: Tamper-evident, hash-chained audit trail.
 - People accept, reject or comment on compiled documents, and approve drafts before anything is sent.
 
-## In progress and roadmap
-- In progress: protocols workbench UI.
+## Roadmap
 - Roadmap, not available today: direct write-back to eTMF, CTMS and EDC; cross-study standard eCRF library; forwarded trial inbox; multi-trial shared library; progressive autonomy based on how often people change proposals.
 - Nytel does not write back to eTMF, CTMS or EDC today, and does not send email on its own.
 
