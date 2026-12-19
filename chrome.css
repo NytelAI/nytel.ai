@@ -46,3 +46,16 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 /* 44px tap targets for text links */
 footer a, .more a, .partners h3 a, .close p a { display: inline-flex; align-items: center; min-height: 44px; }
 footer a { color: var(--navy); }
+
+/* Dec 18 2026 design pass (Sasha): header stays on one row on mobile */
+@media (max-width: 560px) {
+  header.site .wrap { flex-wrap: nowrap; }
+  header.site nav { width: auto; border-top: 0; }
+}
+@media (max-width: 480px) {
+  header.site nav { gap: 0.5rem; }
+  header.site nav a { padding: 0 0.25rem; font-size: 12px; }
+}
+@media (max-width: 349px) {
+  header.site .wrap { flex-wrap: wrap; }
+}

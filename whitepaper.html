@@ -3,17 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>SOP-IR: Compiling SOPs and Protocols into a Verified, Executable Graph | Nytel</title>
-  <meta name="description" content="SOP-IR: Compiling SOPs and Protocols into a Verified, Executable Graph: Architecture, Integration, and Operational Design.">
-  <meta property="og:title" content="SOP-IR: Compiling SOPs and Protocols into a Verified, Executable Graph">
-  <meta property="og:description" content="SOP-IR: Compiling SOPs and Protocols into a Verified, Executable Graph: Architecture, Integration, and Operational Design.">
+  <title>Nytel: The OS of Trials. Compiling SOPs and Protocols into Reviewable, Executable Structures | Nytel</title>
+  <meta name="description" content="Nytel is the OS of trials: a local-first desktop workbench that compiles SOPs into SOP-IR and protocols into USDMX, with human review, draft-only actions and a hash-chained audit trail.">
+  <meta property="og:title" content="Nytel: The OS of Trials">
+  <meta property="og:description" content="Nytel is the OS of trials: a local-first desktop workbench that compiles SOPs into SOP-IR and protocols into USDMX, with human review, draft-only actions and a hash-chained audit trail.">
   <meta property="og:image" content="https://nytel.ai/og-image.png?v=2026-12-11a">
   <meta property="og:url" content="https://nytel.ai/whitepaper.html">
   <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Nytel">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:modified_time" content="2026-12-18">
   <link rel="canonical" href="https://nytel.ai/whitepaper.html">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SOP-IR: Compiling SOPs and Protocols into a Verified, Executable Graph">
-  <meta name="twitter:description" content="SOP-IR: Compiling SOPs and Protocols into a Verified, Executable Graph: Architecture, Integration, and Operational Design.">
+  <meta name="twitter:title" content="Nytel: The OS of Trials">
+  <meta name="twitter:description" content="Nytel is the OS of trials: a local-first desktop workbench that compiles SOPs into SOP-IR and protocols into USDMX, with human review, draft-only actions and a hash-chained audit trail.">
   <meta name="twitter:image" content="https://nytel.ai/og-image.png?v=2026-12-11a">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -24,177 +28,184 @@
   <link rel="stylesheet" href="fonts.css?v=2026-12-11a">
   <link rel="stylesheet" href="chrome.css?v=2026-12-11a">
   <link rel="stylesheet" href="style.css?v=2026-12-11a">
+  <style>
+  /* Dec 18 2026 preview: definitions and Q&A lists, meta line */
+  .whitepaper .defs { margin:0 0 var(--s4); }
+  .whitepaper .defs > div { padding:var(--s2) 0 var(--s3); border-bottom:1px solid var(--rule); }
+  .whitepaper .defs dt { font-weight:500; color:var(--navy); margin-bottom:2px; }
+  .whitepaper .defs dd { margin:0; color:var(--muted); line-height:1.6; }
+  .whitepaper .wp-meta { font-family:var(--mono); font-size:12px; color:var(--muted); margin-top:var(--s3); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Nytel: The OS of Trials. Compiling SOPs and Protocols into Reviewable, Executable Structures",
+  "description": "Nytel is the OS of trials: a local-first desktop workbench that compiles SOPs into SOP-IR and protocols into USDMX, with human review, draft-only actions and a hash-chained audit trail.",
+  "abstract": "Nytel is the OS of trials: one local-first desktop workbench that sits on top of a team's existing tools. It compiles SOPs into SOP-IR and protocols into USDMX (Nytel's extension of CDISC USDM 4.0), with people reviewing each compiled document beside its source. It tracks shared trial state, prepares proposals and drafts that people review, approve and send, and records compilations, reviews, approvals, runs and downloads in a tamper-evident, hash-chained audit trail.",
+  "url": "https://nytel.ai/whitepaper.html",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://nytel.ai/whitepaper.html"
+  },
+  "image": "https://nytel.ai/og-image.png?v=2026-12-11a",
+  "datePublished": "2026-11-08",
+  "dateModified": "2026-12-18",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "Nytel",
+    "url": "https://nytel.ai"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Nytel",
+    "url": "https://nytel.ai",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://nytel.ai/logo.svg"
+    }
+  },
+  "keywords": [
+    "OS of trials",
+    "SOP-IR",
+    "USDMX",
+    "CDISC USDM 4.0",
+    "clinical trial operations",
+    "SOP compilation",
+    "protocol-to-EDC",
+    "site activation",
+    "audit trail",
+    "local-first software"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "SOP-IR"
+    },
+    {
+      "@type": "Thing",
+      "name": "USDMX"
+    },
+    {
+      "@type": "Thing",
+      "name": "clinical trial operations"
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
  <a class="logo" href="/"><img src="logo.svg" alt="Nytel" width="96" height="28"></a>
- <nav aria-label="Primary"><a href="/#built">What we’ve built</a><a href="/#how">How it works</a><a href="/whitepaper.html" aria-current="page">Whitepaper</a><a href="/#contact">Contact</a></nav>
+ <nav aria-label="Primary"><a href="/whitepaper.html" aria-current="page">Whitepaper</a><a href="/#contact">Contact</a></nav>
 </div></header>
 <main id="main" tabindex="-1">
  <div class="wrap">
   <article class="whitepaper" aria-labelledby="wp-title">
    <header class="wp-head">
     <p class="k">Whitepaper</p>
-    <h1 id="wp-title">SOP-IR: Compiling SOPs and Protocols into a Verified, Executable Graph</h1>
+    <h1 id="wp-title">Nytel: The OS of Trials. Compiling SOPs and Protocols into Reviewable, Executable Structures</h1>
     <p class="wp-sub">Architecture, Integration, and Operational Design</p>
+    <p class="wp-meta">Nytel · Updated December 18, 2026</p>
    </header>
+
+    <h2 id="sec-summary">Executive summary</h2>
+    <p><strong>Nytel is the OS of trials:</strong> one local-first desktop workbench that sits on top of a team’s existing tools, such as local folders, email and cloud drives, and later eTMF, EDC and CTMS. Daily trial work happens in Nytel, so trial state comes from the work itself rather than from manual trackers.</p>
+    <p>The workbench compiles unstructured trial documents into structured, reviewable representations: <strong>SOP-IR</strong> for SOPs and <strong>USDMX</strong> for protocols. People review each compiled document beside its source, accept, reject or comment, and Nytel revises it. Checks then run in code against the reviewed rules, with citations to the PDF pages they rely on. Nytel prepares proposals and drafts only; people review, approve and send them from their own mail. A tamper-evident, hash-chained audit trail records compilations, reviews, approvals, runs and downloads.</p>
+    <p><strong>Status.</strong> Built and tested on synthetic and public data: the local-first desktop workbench; SOP-IR compilation with a visual review loop; start-up packet QC and a site activation workbench; a protocol-to-EDC engine (workbench UI integration in progress); grounded trial chat; a controlled model gateway; and the hash-chained audit trail. Nytel works alongside eTMF, EDC and CTMS and does not replace them. Partners: PCCTC (Prostate Cancer Clinical Trials Consortium) and POETIC (Pediatric Oncology Experimental Therapeutics Investigators’ Consortium).</p>
+
+    <h2 id="sec-definitions">Definitions</h2>
+    <dl class="defs">
+     <div><dt>OS of trials</dt><dd>Nytel’s positioning: one workbench where daily trial work happens, holding the trial’s documents, rules, state and history, on top of the systems a team already uses.</dd></div>
+     <div><dt>SOP-IR</dt><dd>Nytel’s structured, executable intermediate representation of a standard operating procedure (SOP). SOP text is compiled into an SOP-IR graph of conditions, checks and actions that code can run and people can review.</dd></div>
+     <div><dt>USDMX</dt><dd>Nytel’s extension of the CDISC Unified Study Definitions Model (USDM) 4.0, used to represent a protocol’s schedule of activities, forms, fields and rules in structured form.</dd></div>
+     <div><dt>Trial state</dt><dd>The shared record of sites, start-up packets, findings, SOPs, protocols and decisions that the workbench maintains as work is done.</dd></div>
+     <div><dt>Hash-chained audit trail</dt><dd>An append-only log in which each record includes a hash of the previous one, so later changes to earlier records can be detected.</dd></div>
+     <div><dt>Local-first</dt><dd>The workbench runs on the user’s computer with a local server and SQLite database.</dd></div>
+    </dl>
+
     <h2 id="sec-case">The Case for Compiling SOPs</h2>
     <p>Clinical trials are among the longest and costliest stages of drug development, which takes 10–15 years per approved drug (PhRMA) and roughly $1.1–2.6 billion per approved drug, counting failures and the cost of capital, depending on data and method (Wouters et al., JAMA, 2020, corrected 2022; Tufts CSDD, 2016). The clinical operations and development market reached $89 billion in 2024 and is projected to double to $176 billion by 2034 (Polaris Market Research, 2025). Yet the workforce running these trials is strained, with hard-to-fill roles, high costs and frequent turnover. A Phase III trial involves many vendors and large teams working across disconnected platforms. Complexity has simply outpaced human capacity.</p>
     <p>When site engagement slips, the costs compound quickly. Each day of delay costs roughly $500,000 in lost prescription drug sales (Smith, DiMasi &amp; Getz, Therapeutic Innovation &amp; Regulatory Science, 2024), and more than $1 million per day in therapeutic areas such as cardiovascular and hematology (Tufts CSDD, 2024); many trials run late; and manual document management generates rework that consumes much of inspection preparation time.</p>
-    <p>Major vendors—Medidata, Veeva, IQVIA—have responded with real improvements: document classifiers, enrollment predictors, anomaly detection. But each optimizes within its own platform. The coordination work that lives in the seams between systems—chasing documents, reconciling data, tracking who owes what—remains a human job. Past tools also struggled because they asked clinical teams to change how they work. <strong>Nytel is built to fit existing workflows, not replace them.</strong></p>
-    <p><strong>Nytel</strong> builds AI agents for regulatory compliance, protocols and EDC, focused on investigator-initiated trials (IITs). The same agents serve CROs, sponsors and other trials. The system is designed to turn clinical trial SOPs into executable, audit-ready AI workflows. It is designed to let one clinical operations expert, supported by agents, carry trial operations around the clock, with humans supervising rather than manually driving every step.</p>
-    <p><strong>Status.</strong> What we’ve built: SOP processing and rule extraction (SOP-IR: SOPs compiled into a verified, executable graph); regulatory document compliance checks; agents for document QC, site activation, follow-up and monitoring; protocol harmonization; and protocol-to-EDC build. All of it is built and tested on multiple protocols, in multi-country settings. The agents read from CTMS, eTMF and EDC; write-back into those systems is in progress. Partners: <a href="https://www.pcctc.org/about/" rel="noopener">PCCTC</a> (Prostate Cancer Clinical Trials Consortium) and <a href="https://poeticphase1.org" rel="noopener">POETIC</a> (Pediatric Oncology Experimental Therapeutics Investigators’ Consortium). The rest of this paper describes the design.</p>
-    <p>A common question is whether clinical trials really need a purpose-built ontology when other complex industries, like aviation, manage without one. The comparison actually argues the other way. Airlines run on systems that are already fully digitized: decision logic is narrow and deterministic, encoded directly into software. Clinical trials run on <em>regulatory text</em>—SOPs and Working Practices in natural language, full of conditional rules (“if the site does not respond within 10 business days, escalate”), expiry constraints (“GCP training must be current within 3 years”), and cross-document dependencies (“sub-investigators on the FDA 1572 must appear on the Delegation of Authority Log”). You can’t hardcode that; you need an intermediate representation (SOP-IR) that preserves regulatory intent, stays editable by humans, and can be executed by agents. The ontology isn’t extra complexity—it’s the minimum structure needed to make a PDF into a workflow.</p>
-    <h2 id="sec-architecture">Architecture: One Agent or Many?</h2>
-    <p>Every agent action follows the same three-step pattern: <strong>Retrieve</strong> data from clinical systems; <strong>Analyze</strong> using deterministic logic and code—not generative LLMs—for decisions that can be audited; <strong>Create</strong> auditable outputs. Whether the agent is reviewing an incoming CV or drafting an escalation email, the structure is the same.</p>
-    <p>The choice between a single agent and a multi-agent pipeline is worth thinking through carefully. A single agent is fast to build and easy to deploy—no orchestration layer, no handoff contracts. The downside is that debugging is harder: when something goes wrong, you have only the final output to work from and no intermediate artifacts to inspect. A multi-agent pipeline produces structured outputs at each stage, making failures much easier to localize. The tradeoff is coordination overhead and more moving parts to maintain.</p>
-    <p>To start, a <strong>single agent</strong> covering the full TMF review workflow is the right starting point. The workflow is well-defined, document volume is modest, and the faster iteration cycle matters more early on. Moving to a pipeline makes sense when specific failure modes emerge—not before.</p>
-    <p>The design for a full Phase III trial calls for roughly <strong>5–8 specialized agents</strong> sharing a common knowledge layer: the SOP-IR ontology, a site status database, and message history. They communicate via structured handoffs, not natural language.</p>
-    <div class="table-scroll" role="region" aria-label="Agent roles for full trial coverage." tabindex="0">
-     <table id="tbl-agents">
-      <caption><span class="tn">Table 1:</span> Agent roles for full trial coverage.</caption>
-      <thead>
-       <tr>
-        <th scope="col">Tier</th>
-        <th scope="col">Agent</th>
-        <th scope="col">Function</th>
-       </tr>
-      </thead>
+    <p>Major vendors such as Medidata, Veeva and IQVIA have responded with real improvements: document classifiers, enrollment predictors, anomaly detection. But each optimizes within its own platform. The coordination work that lives in the seams between systems (chasing documents, reconciling data, tracking who owes what) remains a human job. Past tools also struggled because they asked clinical teams to change how they work. Nytel is built to fit existing workflows, not replace them.</p>
+    <p>A common question is whether clinical trials really need a purpose-built representation when other complex industries, like aviation, manage without one. The comparison actually argues the other way. Airlines run on systems that are already fully digitized: decision logic is narrow and deterministic, encoded directly into software. Clinical trials run on regulatory text, SOPs and working practices in natural language, full of conditional rules (“if the site does not respond within 10 business days, escalate”), expiry constraints (“GCP training must be current within 3 years”), and cross-document dependencies (“sub-investigators on the FDA 1572 must appear on the Delegation of Authority Log”). You can’t hardcode that; you need an intermediate representation (SOP-IR) that preserves regulatory intent, stays editable by humans, and can be executed by code. The representation isn’t extra complexity; it’s the minimum structure needed to turn a PDF into a workflow.</p>
+
+    <h2 id="sec-architecture">Architecture: Four Layers</h2>
+    <p>Nytel is organized in four layers. Each layer produces artifacts that the next layer uses and that a person can inspect.</p>
+    <div class="table-scroll" role="region" aria-label="Table 1: The four layers of the Nytel workbench" tabindex="0">
+     <table id="tbl-layers">
+      <caption><span class="tn">Table 1:</span> The four layers of the Nytel workbench.</caption>
+      <thead><tr><th scope="col">Layer</th><th scope="col">What it does</th><th scope="col">Human role</th></tr></thead>
       <tbody>
-       <tr>
-        <td><strong>Ingestion</strong></td>
-        <td>Ingestion</td>
-        <td>Email, OCR, staging</td>
-       </tr>
-       <tr>
-        <td><strong>Processing</strong></td>
-        <td>Classification</td>
-        <td>TMF matching, extraction</td>
-       </tr>
-       <tr>
-        <td></td>
-        <td>Verification</td>
-        <td>ALCOA++, expiry, cross-refs</td>
-       </tr>
-       <tr>
-        <td><strong>Orchestration</strong></td>
-        <td>Resolution</td>
-        <td>Issue tracking, escalation</td>
-       </tr>
-       <tr>
-        <td></td>
-        <td>Follow-up</td>
-        <td>Email drafting, templates</td>
-       </tr>
-       <tr>
-        <td><strong>Operations</strong></td>
-        <td>Monitoring</td>
-        <td>Site visits, data review</td>
-       </tr>
-       <tr>
-        <td></td>
-        <td>Safety</td>
-        <td>AE/SAE detection, reporting</td>
-       </tr>
-       <tr>
-        <td></td>
-        <td>Protocol Deviation</td>
-        <td>Deviation detection, CAPA</td>
-       </tr>
+       <tr><td><strong>1. Understanding</strong></td><td>Compiles unstructured trial documents into structured, reviewable representations: SOP-IR for SOPs and USDMX for protocols.</td><td>Accept, reject or comment on the compiled document; Nytel revises it.</td></tr>
+       <tr><td><strong>2. State tracking</strong></td><td>Keeps a shared trial-state database of sites, start-up packets, findings, SOPs, protocols and decisions.</td><td>Review findings and record decisions.</td></tr>
+       <tr><td><strong>3. Action</strong></td><td>Prepares proposals and drafts, such as draft site requests.</td><td>People review, approve and send from their own mail.</td></tr>
+       <tr><td><strong>4. Logging</strong></td><td>Writes a tamper-evident, hash-chained audit trail of compilations, reviews, approvals, runs and downloads.</td><td>Inspect and trace any result back to its source.</td></tr>
       </tbody>
      </table>
     </div>
-    <p>The built agents—Document QC, Site Activation, Follow-Up and Monitoring—cover the ingestion, processing, orchestration and monitoring roles above. Safety and Protocol Deviation agents are part of the design.</p>
-    <p>On cost: classification and extraction—the high-frequency, lower-stakes work—runs well on smaller, cheaper models (Haiku/Flash tier), and the design aims for it to make up most model calls. Verification and draft generation, where reasoning quality matters, warrants frontier models (Sonnet/Opus). The savings from this split can be significant, though the exact figures depend on volume and how complex the reasoning tasks turn out to be in practice.</p>
+    <h3 id="sec-sop-ir">SOP-IR and the review loop</h3>
+    <p>Nytel imports SOP folders and detects changed files by their SHA-256 hash. It compiles SOP PDFs into executable SOP-IR graphs. The reviewer sees the graph beside the PDF, with source boxes linking each part of the graph to the text it came from, and responds with accept, reject or a comment. Nytel revises the graph from that feedback, and the reviewer can record an internal approval. Internal approval is an internal record only; it is not a 21 CFR Part 11 electronic signature.</p>
+    <h3 id="sec-usdmx">Protocols and USDMX</h3>
+    <p>The protocol-to-EDC engine reads a protocol PDF and extracts the schedule of activities, forms, fields and edit-check rules into CDISC USDM 4.0 / USDMX, CDISC ODM 1.3.2 and an Excel workbook. It uses two independent readers and code-checked retry loops, and cached replays make runs repeatable. Integrating this engine into the desktop workbench UI is in progress.</p>
+    <h3 id="sec-models">Models read, code checks</h3>
+    <p>Language models read documents and draft text. Checks against reviewed SOP-IR rules run in code, so each result can be traced to the rule and the cited page. Uncertain findings go to a person.</p>
+    <h3 id="sec-gateway">Controlled model gateway</h3>
+    <p>Model calls go through a controlled model gateway that supports a customer’s own model gateway and AWS Bedrock. The gateway logs file hashes, never document contents.</p>
+
+    <h2 id="sec-built">What the Workbench Does Today</h2>
+    <div class="table-scroll" role="region" aria-label="Table 2: Built today and roadmap" tabindex="0">
+     <table id="tbl-built">
+      <caption><span class="tn">Table 2:</span> Built today, in progress, and roadmap.</caption>
+      <thead><tr><th scope="col">Area</th><th scope="col">Status</th><th scope="col">What it covers</th></tr></thead>
+      <tbody>
+       <tr><td><strong>Local-first desktop workbench</strong></td><td>Built</td><td>SOPs, site activation and packet QC, protocol-to-EDC, and trial chat in one window, without replacing eTMF, EDC or CTMS.</td></tr>
+       <tr><td><strong>SOP-IR compilation and review loop</strong></td><td>Built</td><td>SOP folder import with SHA-256 change detection; SOP PDFs compiled into SOP-IR graphs; graph reviewed beside the PDF; accept, reject, comment, revise; internal approval.</td></tr>
+       <tr><td><strong>Start-up packet QC and site activation</strong></td><td>Built</td><td>Packets ingested from local folders and read-only cloud drives (Dropbox, Box); documents split and classified; evidence-backed checks against SOP-IR rules with PDF citations; findings triaged; site readiness tracked; draft site requests generated.</td></tr>
+       <tr><td><strong>Protocol-to-EDC engine</strong></td><td>Built; workbench UI in progress</td><td>Schedule of activities, forms, fields and edit-check rules extracted into CDISC USDM 4.0 / USDMX, ODM 1.3.2 and an Excel workbook.</td></tr>
+       <tr><td><strong>Grounded trial chat</strong></td><td>Built</td><td>Questions answered over trial state and SOPs; reads and proposes only.</td></tr>
+       <tr><td><strong>Controlled model gateway</strong></td><td>Built</td><td>Customer model gateways and AWS Bedrock; logs file hashes, never document contents.</td></tr>
+       <tr><td><strong>Hash-chained audit trail</strong></td><td>Built</td><td>Tamper-evident record of compilations, reviews, approvals, runs and downloads.</td></tr>
+       <tr><td><strong>Roadmap</strong></td><td>Roadmap</td><td>Direct write-back to eTMF, CTMS and EDC; a cross-study standard eCRF library; a forwarded trial inbox; a multi-trial shared library; progressive autonomy based on how often people change proposals.</td></tr>
+      </tbody>
+     </table>
+    </div>
+
     <h2 id="sec-integration">Integration Strategy</h2>
-    <p>Nytel is designed to sit alongside CTMS, eTMF, and EDC—reading state from those systems without replacing them. Today the agents read only; write-back into CTMS, eTMF and EDC is in progress. Integration unfolds in two phases. Phase 1 runs through email and a standalone UI: no API credentials needed, no IT procurement, no changes to partner systems. Phase 2 moves to direct API integration once the workflows have been validated and sponsors are ready to grant access—a process that typically takes weeks to months in enterprise environments and should not be assumed to happen quickly.</p>
-    <div class="table-scroll" role="region" aria-label="System integration modes" tabindex="0">
+    <p>Nytel sits on top of the tools a team already uses and does not replace eTMF, EDC or CTMS. Today the workbench reads from local folders, email and read-only cloud drives such as Dropbox and Box. Direct connections to eTMF, EDC and CTMS, and write-back into those systems, are later steps; direct write-back is on the roadmap.</p>
+    <div class="table-scroll" role="region" aria-label="Table 3: Sources and outputs" tabindex="0">
      <table>
-      <thead>
-       <tr>
-        <th scope="col">System</th>
-        <th scope="col">Mode</th>
-        <th scope="col">Data Objects</th>
-       </tr>
-      </thead>
+      <caption><span class="tn">Table 3:</span> Sources the workbench reads today, and what it produces.</caption>
+      <thead><tr><th scope="col">Source or system</th><th scope="col">Mode today</th><th scope="col">Examples</th></tr></thead>
       <tbody>
-       <tr>
-        <td><strong>eTMF</strong></td>
-        <td>Read-only</td>
-        <td>Doc metadata, artifact status, TOC, zones</td>
-       </tr>
-       <tr>
-        <td><strong>CTMS</strong></td>
-        <td>Read (write-back in progress)</td>
-        <td>Activation dates, visits, contacts, milestones</td>
-       </tr>
-       <tr>
-        <td><strong>EDC</strong></td>
-        <td>Read-only</td>
-        <td>CRF status, query counts, data lock</td>
-       </tr>
-       <tr>
-        <td><strong>Email</strong></td>
-        <td>Read + draft</td>
-        <td>Doc submissions, coordinator comms</td>
-       </tr>
+       <tr><td>Local folders</td><td>Read</td><td>SOP folders, site start-up packets, protocol PDFs</td></tr>
+       <tr><td>Cloud drives (Dropbox, Box)</td><td>Read-only</td><td>Site start-up packets</td></tr>
+       <tr><td>Email</td><td>Read; drafts only</td><td>Draft site requests that people send from their own mail</td></tr>
+       <tr><td>eTMF, EDC, CTMS</td><td>Later; write-back on the roadmap</td><td>No write-back today</td></tr>
       </tbody>
      </table>
     </div>
-    <p>In practice, eTMF read-only means replicating what a CRA does in a periodic review: pull the artifact inventory for a site, compare it against the expected checklist for the current milestone, apply quality rules, and generate a gap report. The minimal API surface for Veeva Vault covers artifact listing, metadata retrieval, and status updates; Vault Query Language (VQL) is the preferred interface for more structured queries. Where APIs don’t exist, email-based submission with a parallel Nytel document registry is the fallback—UI automation is not, because it breaks with every platform update.</p>
-    <p>CTMS systems track at site level (visit dates, enrollment counts, contacts); Nytel is designed to operate at milestone level (Pre-SIV, Site Activated, First Patient In). Bridging these views requires a per-sponsor mapping table that translates vendor-specific field names into Nytel’s milestone vocabulary. It’s a one-time configuration, not an ongoing burden—but it does need to be validated against the sponsor’s actual CTMS setup, since field naming varies even within the same vendor’s platform.</p>
-    <p>Whether integration is working can be assessed on three questions: Are all the data objects the agent needs accessible without manual entry? Is the data fresh enough that decisions aren’t made on stale state? Once write-back is available, do status updates actually propagate back to the system of record?</p>
-    <h2 id="sec-operations">Operations: Follow-Up, Escalation, and Quality</h2>
-    <p>The design goals for site activation are a shorter median time from CDA executed to site activated and less staff time spent chasing documents. Real-time inspection readiness, meaning the TMF is always current rather than assembled in a rush before an audit, is the third goal. These are design goals, and they depend on cooperative sites, reliable document submissions, and working integrations.</p>
-    <p>The follow-up cadence is designed to keep pressure on without overwhelming coordinators. At each step the agent drafts the message and staff review and send it:</p>
-    <div class="table-scroll" role="region" aria-label="Follow-up cadence" tabindex="0">
-     <table>
-      <thead>
-       <tr>
-        <th scope="col">Day</th>
-        <th scope="col">Drafted for staff to send</th>
-        <th scope="col">Recipient</th>
-       </tr>
-      </thead>
-      <tbody>
-       <tr>
-        <td>0</td>
-        <td>Initial request</td>
-        <td>Site Coordinator</td>
-       </tr>
-       <tr>
-        <td>3</td>
-        <td>First follow-up</td>
-        <td>Site Coordinator</td>
-       </tr>
-       <tr>
-        <td>7</td>
-        <td>Second follow-up</td>
-        <td>Site Coordinator + Field Monitor CC</td>
-       </tr>
-       <tr>
-        <td>14</td>
-        <td>Third follow-up</td>
-        <td>Country Monitor escalation</td>
-       </tr>
-       <tr>
-        <td>21</td>
-        <td>Notice for the Study Lead (blocked)</td>
-        <td>Study Lead</td>
-       </tr>
-      </tbody>
-     </table>
-    </div>
-    <p>Three things prevent this from becoming noise: outstanding items for the same contact are batched into a single weekly draft; reminders pause when a query is already awaiting site response; and the study team can flag a site as quiet (coordinator on leave, site shutdown). Critically, the clock resets on any response—a coordinator who sends a document that then fails QC gets a correction request, drafted for staff to send, not another missing-document reminder.</p>
-    <p>Time isn’t the only signal. Nytel is designed to build a <strong>site responsiveness profile</strong> from historical data—typical response times, known holiday calendars, patterns in coordinator turnover—and adjusts escalation windows accordingly. A site that reliably responds in 48 hours doesn’t need the same pressure as one that takes ten days. The hard exception is safety: SAE acknowledgment outstanding beyond 24 hours, or a protocol deviation unresolved after 10 business days, skips the ladder entirely and is drafted straight to the Study Lead and Medical Monitor for staff to send.</p>
+    <p>Because the workbench is local-first, trial documents stay on the user’s computer, and the model gateway records file hashes rather than document contents. Working where the documents already are means a team can start without API credentials or changes to partner systems.</p>
+
+    <h2 id="sec-operations">Operations: Site Activation, Drafts, and Quality</h2>
+    <p>Site activation, the stretch from collecting a site’s essential documents to the site going live, shows how the layers fit together. The start-up packet QC and site activation workbench ingests packets, splits and classifies the documents, and runs evidence-backed checks against the reviewed SOP-IR rules. Each finding cites the PDF pages it relies on. Staff triage findings and track site readiness, and Nytel generates draft site requests for missing or deficient items. People review, approve and send those drafts from their own mail; Nytel does not send email on its own.</p>
     <h3 id="sec-quality">Quality</h3>
-    <p>QC rules are layered. Universal rules cover every document—ALCOA++ standards, GCP training currency (3 years), required signatures. Document-type rules add specifics: CV currency (2 years), license validity through study end, certified copy stamp for scanned originals. Sponsor overrides sit on top—stricter thresholds, custom templates, additional required fields—configured per sponsor without touching the underlying rule engine. In practice, the majority of checks are universal; overrides handle the edge cases.</p>
-    <p>For scans, an OCR confidence below <strong>0.80</strong> triggers human review. That’s where the risk of a missed signature or misread date exceeds the cost of a human look. This threshold will need calibration per document type and will drift as OCR models improve—treat it as a starting point. The review queue should show the original scan, the OCR output, and the specific fields that triggered the flag. A reviewer who can see exactly what the system wasn’t sure about can resolve most cases quickly.</p>
+    <p>QC rules come from the team’s own SOPs, compiled into SOP-IR and reviewed by people before use. Typical checks include cross-document consistency, such as whether every sub-investigator on Form FDA 1572 appears on the delegation of authority log, document currency, signatures and expiry dates. Because each rule keeps its link to the SOP text, a reviewer can see why a check exists, and each finding shows the pages it relies on. Findings that code cannot settle go to a person.</p>
+
     <h2 id="sec-product">Product Direction</h2>
-    <p>Nytel’s focus is <strong>investigator-initiated trials (IITs)</strong>; the same agents serve CROs, sponsors and other trials. What’s built spans SOP processing and rule extraction, regulatory document compliance checks, protocol harmonization and protocol-to-EDC build, and agents for trial operations. Site activation, the stretch from CDA execution to a site going live, shows how these fit together: it’s where timelines slip first, where the document-chasing burden is most acute, and where CDA-to-activated time gives a clear measure. The worry about scope is reasonable: a full Phase III trial spans hundreds of SOP steps across many documents. The system doesn’t try to automate all of it upfront. A small set of TMF document types—investigator CVs, medical licenses, GCP certificates, FDA 1572 forms, and delegation logs—drives the majority of QC work during activation. Each workflow added after that reuses the same ontology objects, so the marginal effort drops as the system matures.</p>
-    <p>Each further workflow, such as TMF readiness, site monitoring, or issue triage and CAPA, builds on the same foundation. Institutional knowledge—which sites are slow, which document types generate the most corrections, which sponsors have unusual requirements—accumulates as data rather than disappearing with every staff change.</p>
-    <p><strong>Protocol drafting</strong> is sometimes posed as a choice: does the system ask structured questions and then write the protocol, or does it generate text from a decision-tree representation? These aren’t alternatives—they’re two stages of the same process. A structured intake wizard captures the trial parameters (type, indication, phase, endpoints, population, regulatory pathway) and produces a machine-readable specification. The LLM takes that specification and writes the protocol narrative, constrained to the input schema and house style. The wizard enforces completeness; the LLM handles readability; the machine-readable output means the protocol can drive downstream agent execution without re-parsing it. This won’t work for every case—experienced writers revising a prior version may find the wizard unnecessary—and template-based drafting from an existing protocol is the obvious extension.</p>
+    <p>Nytel serves teams running investigator-initiated trials (IITs), as well as CROs, sponsors and other trials. The direction is one workbench for the daily work of a trial, where documents are compiled once into reviewed structures, checks run against those structures, and trial state builds up from the work itself. Each workflow added later reuses the same representations, the same trial state and the same audit trail.</p>
+    <p>Roadmap items, not available today: direct write-back to eTMF, CTMS and EDC; a cross-study standard eCRF library; a forwarded trial inbox; a multi-trial shared library; and progressive autonomy, where more routine proposals could proceed with less review based on how often people change them.</p>
+
+    <h2 id="sec-questions">Questions and Answers</h2>
+    <dl class="defs">
+     <div><dt>Does Nytel replace eTMF, EDC or CTMS?</dt><dd>No. Nytel sits on top of the tools a team already uses and works alongside eTMF, EDC and CTMS.</dd></div>
+     <div><dt>Does Nytel write back to those systems?</dt><dd>Not today. Direct write-back to eTMF, CTMS and EDC is on the roadmap.</dd></div>
+     <div><dt>Does Nytel send email on its own?</dt><dd>No. Nytel prepares proposals and drafts. People review, approve and send them from their own mail.</dd></div>
+     <div><dt>Is internal approval an electronic signature?</dt><dd>No. Internal approval in the SOP-IR review loop is an internal record, not a 21 CFR Part 11 electronic signature.</dd></div>
+    </dl>
+    <p class="wp-meta">Suggested citation: Nytel. Nytel: The OS of Trials. Compiling SOPs and Protocols into Reviewable, Executable Structures. Updated December 18, 2026. https://nytel.ai/whitepaper.html</p>
   </article>
  </div>
 
@@ -207,6 +218,6 @@
   </div>
  </div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 Nytel. Nightingale + Intelligence.</span><span style="display:flex;gap:1.5rem"><a href="/whitepaper.html" aria-current="page">Whitepaper</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Nytel. Nightingale + Intelligence.</span><span style="display:flex;gap:1.5rem;flex-wrap:wrap"><a href="/whitepaper.html" aria-current="page">Whitepaper</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span></div></footer>
 </body>
 </html>

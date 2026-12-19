@@ -63,10 +63,10 @@ footer { font-size:12px; }
   .lead { margin-bottom:var(--s5); }
   section { padding:56px 0 var(--s6); }
 }
+/* Dec 18 2026 design pass (Sasha): header stays on one row on mobile */
 @media (max-width: 560px) {
-  header.site .wrap { flex-wrap:wrap; padding:var(--s2) var(--s3) 0; gap:0; }
-  nav { width:100%; justify-content:space-between; border-top:1px solid var(--rule); }
-  nav a { padding:0 4px; font-size:10.5px; letter-spacing:.03em; }
+  header.site .wrap { flex-wrap:nowrap; }
+  nav { width:auto; border-top:0; }
 }
 
 /* Polish pass */
@@ -86,10 +86,12 @@ footer { font-size:12px; }
   .k { margin-bottom:var(--s2); }
   .group.wide ul { grid-template-columns:1fr; }
 }
-@media (max-width: 560px) {
-  header.site .wrap { padding:var(--s2) var(--s4) 0; }
-  nav a { padding:0; font-size:10.5px; letter-spacing:0; }
-  nav a:first-child { padding-left:0; }
+@media (max-width: 480px) {
+  nav { gap: 0.5rem; }
+  nav a { padding: 0 0.25rem; font-size: 12px; }
+}
+@media (max-width: 349px) {
+  header.site .wrap { flex-wrap:wrap; }
 }
 
 /* Marketing pass: agents row full width, one-line short descriptions on desktop */
@@ -231,3 +233,8 @@ footer { font-size:12px; }
   .cta-pair a { transition:background-color var(--ease); }
   .hx-tabs [role=tab] { transition:color var(--ease), border-color var(--ease); }
 }
+
+/* Dec 18 2026 design pass (Sasha): Shared services as a 3-column band */
+.group.wide { border-top: 1px solid var(--rule); padding-top: var(--s5); }
+@media (min-width: 861px) { .group.wide ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--s5); } }
+@media (max-width: 860px) { .group.wide ul { grid-template-columns: 1fr; } }

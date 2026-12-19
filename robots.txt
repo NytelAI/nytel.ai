@@ -24,3 +24,21 @@ User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://nytel.ai/sitemap.xml
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: CCBot
+Allow: /
