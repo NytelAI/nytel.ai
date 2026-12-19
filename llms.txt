@@ -1,33 +1,23 @@
 # Nytel
 
-> Trials, on time. Nytel is the OS of trials: one local-first desktop workbench that sits on top of a team's existing tools, such as local folders, email and cloud drives, and later eTMF, EDC and CTMS. Daily trial work happens in Nytel, so trial state comes from the work itself rather than manual trackers. The same workbench serves investigator-initiated trials (IITs), CROs, sponsors and other trials. Co-founded by Matthew Wamsley (CEO) and Vadim Sokolov (CSO).
+> Trials, on time. Building the executable trial. Nytel turns clinical trial protocols, SOPs, and regulatory checklists into live, verifiable workflows on top of the systems your team already uses. Built for sponsor, CRO, and academic clinical trial teams. Co-founded by Matthew Wamsley (CEO) and Vadim Sokolov (CSO).
 
 ## Pages
-- [Home](https://nytel.ai/): The OS of trials: what Nytel has built, how it works, questions and answers, co-founders, partners, and contact.
-- [Whitepaper](https://nytel.ai/whitepaper.html): "Nytel: The OS of Trials. Compiling SOPs and Protocols into Reviewable, Executable Structures": executive summary, definitions, the four-layer architecture, what is built and what is roadmap.
-- [Privacy policy](https://nytel.ai/privacy): How the Nytel desktop app handles information.
-- [Terms of service](https://nytel.ai/terms): Terms of service for the Nytel desktop app.
+- [Home](https://nytel.ai/): Building the executable trial: what Nytel is building, how it works, co-founders, partners, and contact.
+- [Whitepaper](https://nytel.ai/whitepaper.html): Building the executable trial. A conceptual paper on the trial ontology, executable graphs of protocols and SOPs, deterministic execution with language models reading and deterministic rules checking, and human review and system boundaries.
+- [Privacy policy](https://nytel.ai/privacy): How Nytel handles information.
+- [Terms of service](https://nytel.ai/terms): Terms of service for using Nytel.
 
-## What we've built
-- Local-first desktop workbench: SOPs, site activation and packet QC, protocol-to-EDC, and trial chat in one window, without replacing eTMF, EDC or CTMS.
-- SOP-IR compilation and review loop: SOP PDFs compiled into executable SOP-IR graphs; review the graph beside the PDF with source boxes, accept, reject or comment, revise, and record internal approval.
-- Start-up packet QC and site activation: Packets from local folders and read-only cloud drives, split and classified, checked against SOP-IR rules with PDF citations; findings triaged, site readiness tracked, draft site requests generated.
-- Protocol-to-EDC engine: Schedule of activities, forms, fields and edit checks extracted into CDISC USDM 4.0 / USDMX, ODM 1.3.2 and an Excel workbook.
-- Grounded trial chat: Questions answered over trial state and SOPs; reads and proposes only.
-- Controlled model gateway: Supports a customer's own model gateway and AWS Bedrock; logs file hashes, never document contents.
-- Hash-chained audit trail: Tamper-evident log of compilations, reviews, approvals, runs and downloads.
-- Tested on synthetic and public data.
+## What we're building
+- Protocol to study build: Turning trial protocols into structured study and EDC build specifications faster, with less manual transcription.
+- SOP-driven document QC: Checking regulatory and start-up documents against your own procedures with clear, source-backed evidence.
+- Site start-up and trial readiness: Giving sponsor, CRO, and academic trial teams a clear view of what is complete, what needs attention, and what blocks activation, without replacing eTMF, CTMS, or EDC.
+- Works alongside eTMF, CTMS, and EDC without rip-and-replace.
 
 ## How it works
-- 1. Understanding: SOPs compiled into SOP-IR and protocols into USDMX, reviewed by people.
-- 2. State tracking: Shared trial state: sites, start-up packets, findings, SOPs, protocols, decisions.
-- 3. Action: Proposals and drafts only; people review, approve and send.
-- 4. Logging: Tamper-evident, hash-chained audit trail.
-- People accept, reject or comment on compiled documents, and approve drafts before anything is sent.
-
-## Roadmap
-- Roadmap, not available today: direct write-back to eTMF, CTMS and EDC; cross-study standard eCRF library; forwarded trial inbox; multi-trial shared library; progressive autonomy based on how often people change proposals.
-- Nytel does not write back to eTMF, CTMS or EDC today, and does not send email on its own.
+- Source-backed: Rules and checks stay linked to your protocols and SOPs.
+- Human-reviewed: Proposals and drafts go to your team for review and approval before anything is sent or finalized.
+- Traceable: Every check, review, and decision is logged so teams can see what happened and why.
 
 ## Partners
 - [PCCTC](https://www.pcctc.org/about/) (Prostate Cancer Clinical Trials Consortium)
@@ -36,18 +26,6 @@
 ## Co-founders
 - Vadim Sokolov, Co-founder & CSO. GMU systems engineering professor; Bayesian trial design; agent-based simulation (Argonne).
 - Matthew Wamsley, Co-founder & CEO. AI/automation engineer; supported clinical trials and Epic go-lives at Texas Health Resources.
-
-## Frequently asked questions
-- What is Nytel? Nytel is the OS of trials: one local-first desktop workbench that sits on top of a team's existing tools, such as local folders, email and cloud drives, and later eTMF, EDC and CTMS. Daily trial work happens in Nytel, so trial state comes from the work itself rather than manual trackers.
-- What has Nytel built? A local-first desktop workbench; SOP-IR compilation with a visual review loop; start-up packet QC and a site activation workbench; a protocol-to-EDC engine; grounded trial chat; a controlled model gateway; and a tamper-evident, hash-chained audit trail. Tested on synthetic and public data.
-- What is SOP-IR? SOP-IR is Nytel's structured, executable representation of an SOP. Nytel compiles SOP PDFs into SOP-IR graphs. A reviewer inspects the graph beside the PDF, with source boxes linking the two, accepts, rejects or comments, and Nytel revises the graph.
-- What is USDMX? USDMX is Nytel's extension of the CDISC USDM 4.0 standard for structured study definitions. Nytel's protocol-to-EDC engine extracts the schedule of activities, forms, fields and edit-check rules from a protocol into USDM 4.0 / USDMX, ODM 1.3.2 and an Excel workbook.
-- Does Nytel replace or write to eTMF, EDC or CTMS? No. Nytel works alongside eTMF, EDC and CTMS and does not replace them. Direct write-back to those systems is on the roadmap, not available today.
-- Does Nytel send email on its own? No. Nytel prepares proposals and drafts, such as draft site requests. People review, approve and send them from their own mail.
-- How does Nytel keep trial work auditable? A tamper-evident, hash-chained audit trail records compilations, reviews, approvals, runs and downloads. Checks against SOP-IR rules cite the PDF pages they rely on, and uncertain findings go to a person.
-- Where does trial data live, and which models does Nytel use? Nytel is local-first: the desktop workbench runs a local server with SQLite. A controlled model gateway supports a customer's own model gateway and AWS Bedrock, and logs file hashes, never document contents.
-- Who is Nytel for? Teams running investigator-initiated trials (IITs), CROs, sponsors and other trials. Nytel's partners include PCCTC (Prostate Cancer Clinical Trials Consortium) and POETIC (Pediatric Oncology Experimental Therapeutics Investigators' Consortium).
-- Who founded Nytel, and how do I contact them? Nytel was co-founded by Matthew Wamsley (CEO) and Vadim Sokolov (CSO). Contact Matthew Wamsley at mw@nytel.ai or book a call at cal.com/nytel.
 
 ## Contact
 - Let’s team up: IIT investigators and sites, platform teams, sponsors, CROs.

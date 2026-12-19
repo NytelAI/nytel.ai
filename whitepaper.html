@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Nytel: The OS of Trials. Compiling SOPs and Protocols into Reviewable, Executable Structures | Nytel</title>
-  <meta name="description" content="Nytel is the OS of trials: a local-first desktop workbench that compiles SOPs into SOP-IR and protocols into USDMX, with human review, draft-only actions and a hash-chained audit trail.">
-  <meta property="og:title" content="Nytel: The OS of Trials">
-  <meta property="og:description" content="Nytel is the OS of trials: a local-first desktop workbench that compiles SOPs into SOP-IR and protocols into USDMX, with human review, draft-only actions and a hash-chained audit trail.">
+  <title>Building the Executable Trial: Ontology, Graphs, and Deterministic Execution | Nytel</title>
+  <meta name="description" content="Clinical trial rules are written down, but they are not written to be run. How Nytel is building the executable trial: a trial ontology, protocols and SOPs as executable graphs linked to their governing text, and deterministic checks under human review.">
+  <meta property="og:title" content="Building the Executable Trial: Ontology, Graphs, and Deterministic Execution">
+  <meta property="og:description" content="Clinical trial rules are written down, but they are not written to be run. How Nytel is building the executable trial: a trial ontology, protocols and SOPs as executable graphs linked to their governing text, and deterministic checks under human review.">
   <meta property="og:image" content="https://nytel.ai/og-image.png?v=2026-12-11a">
   <meta property="og:url" content="https://nytel.ai/whitepaper.html">
   <meta property="og:type" content="article">
@@ -16,8 +16,8 @@
   <meta property="article:modified_time" content="2026-12-18">
   <link rel="canonical" href="https://nytel.ai/whitepaper.html">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Nytel: The OS of Trials">
-  <meta name="twitter:description" content="Nytel is the OS of trials: a local-first desktop workbench that compiles SOPs into SOP-IR and protocols into USDMX, with human review, draft-only actions and a hash-chained audit trail.">
+  <meta name="twitter:title" content="Building the Executable Trial: Ontology, Graphs, and Deterministic Execution">
+  <meta name="twitter:description" content="Clinical trial rules are written down, but they are not written to be run. How Nytel is building the executable trial: a trial ontology, protocols and SOPs as executable graphs linked to their governing text, and deterministic checks under human review.">
   <meta name="twitter:image" content="https://nytel.ai/og-image.png?v=2026-12-11a">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -29,20 +29,48 @@
   <link rel="stylesheet" href="chrome.css?v=2026-12-11a">
   <link rel="stylesheet" href="style.css?v=2026-12-11a">
   <style>
-  /* Dec 18 2026 preview: definitions and Q&A lists, meta line */
-  .whitepaper .defs { margin:0 0 var(--s4); }
-  .whitepaper .defs > div { padding:var(--s2) 0 var(--s3); border-bottom:1px solid var(--rule); }
-  .whitepaper .defs dt { font-weight:500; color:var(--navy); margin-bottom:2px; }
-  .whitepaper .defs dd { margin:0; color:var(--muted); line-height:1.6; }
+  /* Dec 18 2026 preview: meta line, and Toloka-style elements (key ideas, exhibit, diagram, pull quote) */
   .whitepaper .wp-meta { font-family:var(--mono); font-size:12px; color:var(--muted); margin-top:var(--s3); }
+  .whitepaper .wp-lead { font-size:clamp(19px, 1rem + .5vw, 22px); line-height:1.5; color:var(--navy); }
+  .whitepaper .keyideas { margin:var(--s5) 0 var(--s4); padding:var(--s4) var(--s5); border-left:2px solid var(--teal); background:linear-gradient(90deg, rgba(227,230,233,.75), rgba(227,230,233,0) 85%); }
+  .whitepaper .keyideas .k { font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--teal-dark); margin-bottom:var(--s3); }
+  .whitepaper .keyideas ul { margin:0; padding-left:1.1em; }
+  .whitepaper .keyideas li { margin:0 0 var(--s2); line-height:1.55; }
+  .whitepaper .keyideas li:last-child { margin-bottom:0; }
+  .whitepaper .eyebrow { font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--teal-dark); margin:64px 0 var(--s2); }
+  .whitepaper .eyebrow + h2 { margin-top:0; }
+  .whitepaper .exhibit { margin:var(--s5) 0 var(--s5); padding:var(--s4) 0 0; border-top:1px solid var(--rule); }
+  .whitepaper .exhibit .k, .whitepaper .wp-fig .k { font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--teal-dark); margin-bottom:var(--s3); }
+  .whitepaper .ex-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--s4) var(--s5); align-items:start; }
+  .whitepaper .ex-clause { margin:0; }
+  .whitepaper .ex-clause p { font-size:clamp(18px, 1rem + .3vw, 21px); line-height:1.45; color:var(--navy); margin:0; }
+  .whitepaper .ex-rule { border-left:2px solid var(--teal); padding:var(--s1) 0 var(--s1) var(--s4); font-family:var(--mono); background:linear-gradient(90deg, rgba(227,230,233,.75), rgba(227,230,233,0) 70%); }
+  .whitepaper .ex-rule dl { margin:0; }
+  .whitepaper .ex-rule dl > div { display:grid; grid-template-columns:92px minmax(0,1fr); gap:var(--s3); padding:var(--s2) 0; font-size:13px; line-height:1.5; }
+  .whitepaper .ex-rule dl > div + div { border-top:1px solid var(--rule); }
+  .whitepaper .ex-rule dt { color:var(--teal-dark); text-transform:uppercase; letter-spacing:.08em; font-size:11px; padding-top:2px; }
+  .whitepaper .ex-rule dd { margin:0; color:var(--navy); }
+  .whitepaper .ex-rule code { font-family:var(--mono); display:block; }
+  .whitepaper .exhibit figcaption, .whitepaper .wp-fig figcaption { font-family:var(--mono); font-size:12px; line-height:1.5; color:var(--muted); margin-top:var(--s3); }
+  .whitepaper .wp-fig { margin:var(--s5) 0; }
+  .whitepaper .wp-fig svg { display:block; width:100%; height:auto; }
+  .whitepaper .pull { margin:var(--s5) 0; padding:var(--s3) 0 var(--s3) var(--s5); border-left:2px solid var(--teal); }
+  .whitepaper .pull p { font-size:clamp(20px, 1rem + .6vw, 25px); line-height:1.35; color:var(--navy); margin:0; letter-spacing:-.01em; }
+  @media (max-width: 640px) {
+    .whitepaper .ex-grid { grid-template-columns:1fr; }
+    .whitepaper .keyideas { padding:var(--s3) var(--s4); }
+    .whitepaper .eyebrow { margin-top:56px; }
+  }
+  .whitepaper .wp-fig svg.fig-narrow { display:none; }
+  @media (max-width: 640px) { .whitepaper .wp-fig svg.fig-wide { display:none; } .whitepaper .wp-fig svg.fig-narrow { display:block; } }
   </style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Nytel: The OS of Trials. Compiling SOPs and Protocols into Reviewable, Executable Structures",
-  "description": "Nytel is the OS of trials: a local-first desktop workbench that compiles SOPs into SOP-IR and protocols into USDMX, with human review, draft-only actions and a hash-chained audit trail.",
-  "abstract": "Nytel is the OS of trials: one local-first desktop workbench that sits on top of a team's existing tools. It compiles SOPs into SOP-IR and protocols into USDMX (Nytel's extension of CDISC USDM 4.0), with people reviewing each compiled document beside its source. It tracks shared trial state, prepares proposals and drafts that people review, approve and send, and records compilations, reviews, approvals, runs and downloads in a tamper-evident, hash-chained audit trail.",
+  "headline": "Building the Executable Trial: Ontology, Graphs, and Deterministic Execution",
+  "description": "Clinical trial rules are written down, but they are not written to be run. How Nytel is building the executable trial: a trial ontology, protocols and SOPs as executable graphs linked to their governing text, and deterministic checks under human review.",
+  "abstract": "Clinical trial rules live in static documents such as protocols, SOPs and regulatory checklists, and teams interpret, re-enter and verify them by hand across disconnected systems and trackers. An executable trial represents those governing documents as structured, inspectable graphs over a shared trial ontology, so that checks run deterministically and every finding traces back to the clause it came from. Language models assist with reading documents and drafting text; people review and approve the graphs, proposals and drafts.",
   "url": "https://nytel.ai/whitepaper.html",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -67,25 +95,24 @@
     }
   },
   "keywords": [
-    "OS of trials",
-    "SOP-IR",
-    "USDMX",
-    "CDISC USDM 4.0",
+    "executable trial",
+    "trial ontology",
+    "executable graphs",
+    "deterministic execution",
     "clinical trial operations",
-    "SOP compilation",
-    "protocol-to-EDC",
-    "site activation",
-    "audit trail",
-    "local-first software"
+    "protocols",
+    "SOPs",
+    "site start-up",
+    "human review"
   ],
   "about": [
     {
       "@type": "Thing",
-      "name": "SOP-IR"
+      "name": "executable trial"
     },
     {
       "@type": "Thing",
-      "name": "USDMX"
+      "name": "trial ontology"
     },
     {
       "@type": "Thing",
@@ -106,106 +133,192 @@
   <article class="whitepaper" aria-labelledby="wp-title">
    <header class="wp-head">
     <p class="k">Whitepaper</p>
-    <h1 id="wp-title">Nytel: The OS of Trials. Compiling SOPs and Protocols into Reviewable, Executable Structures</h1>
-    <p class="wp-sub">Architecture, Integration, and Operational Design</p>
+    <h1 id="wp-title">Building the Executable Trial: Ontology, Graphs, and Deterministic Execution</h1>
+    <p class="wp-sub">The conceptual basis of Nytel’s approach to clinical trial operations</p>
     <p class="wp-meta">Nytel · Updated December 18, 2026</p>
    </header>
 
-    <h2 id="sec-summary">Executive summary</h2>
-    <p><strong>Nytel is the OS of trials:</strong> one local-first desktop workbench that sits on top of a team’s existing tools, such as local folders, email and cloud drives, and later eTMF, EDC and CTMS. Daily trial work happens in Nytel, so trial state comes from the work itself rather than from manual trackers.</p>
-    <p>The workbench compiles unstructured trial documents into structured, reviewable representations: <strong>SOP-IR</strong> for SOPs and <strong>USDMX</strong> for protocols. People review each compiled document beside its source, accept, reject or comment, and Nytel revises it. Checks then run in code against the reviewed rules, with citations to the PDF pages they rely on. Nytel prepares proposals and drafts only; people review, approve and send them from their own mail. A tamper-evident, hash-chained audit trail records compilations, reviews, approvals, runs and downloads.</p>
-    <p><strong>Status.</strong> Built and tested on synthetic and public data: the local-first desktop workbench; SOP-IR compilation with a visual review loop; start-up packet QC and a site activation workbench; a protocol-to-EDC engine; grounded trial chat; a controlled model gateway; and the hash-chained audit trail. Nytel works alongside eTMF, EDC and CTMS and does not replace them. Partners: PCCTC (Prostate Cancer Clinical Trials Consortium) and POETIC (Pediatric Oncology Experimental Therapeutics Investigators’ Consortium).</p>
+    <p class="wp-lead" style="margin-top:var(--s5)">A clinical trial can have every required rule written down and still lose weeks working out whether those rules have been followed.</p>
+    <p>The rules are not missing. They are in the protocol, the SOPs and the regulatory checklists, usually as PDFs. What is missing is a form of those rules that can be checked. A sentence such as “no site shall be initiated until every required essential document is collected, reviewed, and the readiness checklist is signed off” is precise enough for a person to apply. It is not, by itself, something a system can evaluate. So people apply it: they read the clause, find the documents, compare them, record the result in a tracker, and repeat the exercise when something changes.</p>
+    <p>Nytel is building the executable trial: a structured, inspectable and verifiable representation of a trial’s governing documents and operational state, in which the rules can be evaluated rather than re-interpreted each time.</p>
 
-    <h2 id="sec-definitions">Definitions</h2>
-    <dl class="defs">
-     <div><dt>OS of trials</dt><dd>Nytel’s positioning: one workbench where daily trial work happens, holding the trial’s documents, rules, state and history, on top of the systems a team already uses.</dd></div>
-     <div><dt>SOP-IR</dt><dd>Nytel’s structured, executable intermediate representation of a standard operating procedure (SOP). SOP text is compiled into an SOP-IR graph of conditions, checks and actions that code can run and people can review.</dd></div>
-     <div><dt>USDMX</dt><dd>Nytel’s extension of the CDISC Unified Study Definitions Model (USDM) 4.0, used to represent a protocol’s schedule of activities, forms, fields and rules in structured form.</dd></div>
-     <div><dt>Trial state</dt><dd>The shared record of sites, start-up packets, findings, SOPs, protocols and decisions that the workbench maintains as work is done.</dd></div>
-     <div><dt>Hash-chained audit trail</dt><dd>An append-only log in which each record includes a hash of the previous one, so later changes to earlier records can be detected.</dd></div>
-     <div><dt>Local-first</dt><dd>The workbench runs on the user’s computer with a local server and SQLite database.</dd></div>
-    </dl>
+    <div class="keyideas" role="region" aria-labelledby="ki-h">
+     <p class="k" id="ki-h">Key ideas</p>
+     <ul>
+      <li><strong>The rules are static; the work is not.</strong> Trial rules live in documents, while coordination happens by hand across systems and trackers.</li>
+      <li><strong>An ontology makes the trial explicit.</strong> Studies, sites, roles, documents, milestones and their dependencies get one shared definition, so trial state can be derived from the work itself.</li>
+      <li><strong>Graphs make the rules inspectable.</strong> Protocols and SOPs become graphs of conditions, checks, schedules, roles and actions, linked to the governing text and approved by people.</li>
+      <li><strong>Models read; deterministic rules check.</strong> Language models help read documents and draft text. Checks run deterministically against the approved graph, and every finding traces to its clause.</li>
+      <li><strong>People stay in control.</strong> Proposals and drafts are reviewed and approved before anything is sent or finalized, alongside the team’s existing eTMF, CTMS and EDC.</li>
+     </ul>
+    </div>
 
-    <h2 id="sec-case">The Case for Compiling SOPs</h2>
-    <p>Clinical trials are among the longest and costliest stages of drug development, which takes 10–15 years per approved drug (PhRMA) and roughly $1.1–2.6 billion per approved drug, counting failures and the cost of capital, depending on data and method (Wouters et al., JAMA, 2020, corrected 2022; Tufts CSDD, 2016). The clinical operations and development market reached $89 billion in 2024 and is projected to double to $176 billion by 2034 (Polaris Market Research, 2025). Yet the workforce running these trials is strained, with hard-to-fill roles, high costs and frequent turnover. A Phase III trial involves many vendors and large teams working across disconnected platforms. Complexity has simply outpaced human capacity.</p>
-    <p>When site engagement slips, the costs compound quickly. Each day of delay costs roughly $500,000 in lost prescription drug sales (Smith, DiMasi &amp; Getz, Therapeutic Innovation &amp; Regulatory Science, 2024), and more than $1 million per day in therapeutic areas such as cardiovascular and hematology (Tufts CSDD, 2024); many trials run late; and manual document management generates rework that consumes much of inspection preparation time.</p>
-    <p>Major vendors such as Medidata, Veeva and IQVIA have responded with real improvements: document classifiers, enrollment predictors, anomaly detection. But each optimizes within its own platform. The coordination work that lives in the seams between systems (chasing documents, reconciling data, tracking who owes what) remains a human job. Past tools also struggled because they asked clinical teams to change how they work. Nytel is built to fit existing workflows, not replace them.</p>
-    <p>A common question is whether clinical trials really need a purpose-built representation when other complex industries, like aviation, manage without one. The comparison actually argues the other way. Airlines run on systems that are already fully digitized: decision logic is narrow and deterministic, encoded directly into software. Clinical trials run on regulatory text, SOPs and working practices in natural language, full of conditional rules (“if the site does not respond within 10 business days, escalate”), expiry constraints (“GCP training must be current within 3 years”), and cross-document dependencies (“sub-investigators on the FDA 1572 must appear on the Delegation of Authority Log”). You can’t hardcode that; you need an intermediate representation (SOP-IR) that preserves regulatory intent, stays editable by humans, and can be executed by code. The representation isn’t extra complexity; it’s the minimum structure needed to turn a PDF into a workflow.</p>
+    <p class="eyebrow">01 · The problem</p>
+    <h2 id="sec-summary">The rules are written down, not written to be run</h2>
+    <p>Governing documents state what must happen, who is responsible, under which conditions and by when. They are written for readers. Applying them is a separate activity, and in most trials that activity is manual.</p>
+    <p>Consider site start-up. Before a site can be activated, the team collects essential documents, checks them against regulatory requirements and the site’s own procedures, confirms signatures and dates, and reconciles documents that refer to each other. Each check depends on a rule stated somewhere in a protocol, an SOP or a checklist. Each result is usually recorded somewhere else: a spreadsheet, an email thread, a tracker maintained by one coordinator.</p>
+    <p>Three problems follow.</p>
+    <p><strong>Re-interpretation.</strong> Every time a rule is applied, someone reads it again and decides what it requires. Two reviewers can read the same clause differently, and the same reviewer can apply it differently on different days.</p>
+    <p><strong>Re-entry.</strong> Requirements are copied from documents into study builds, checklists and trackers. Each copy is a chance to introduce an error, and each copy drifts when the source document is amended.</p>
+    <p><strong>Re-verification.</strong> Because status lives in trackers rather than in the documents and decisions themselves, confirming that a tracker is right means going back to the sources. Much of the coordination work in a trial is this kind of checking.</p>
+    <p>The systems that hold trial records, such as eTMF, CTMS and EDC, store documents and data well. They do not hold the rules that govern how those documents and data should be handled, or the dependencies between them. Those rules stay in documents, and the connections stay with people.</p>
 
-    <h2 id="sec-architecture">Architecture: Four Layers</h2>
-    <p>Nytel is organized in four layers. Each layer produces artifacts that the next layer uses and that a person can inspect.</p>
-    <div class="table-scroll" role="region" aria-label="Table 1: The four layers of the Nytel workbench" tabindex="0">
-     <table id="tbl-layers">
-      <caption><span class="tn">Table 1:</span> The four layers of the Nytel workbench.</caption>
-      <thead><tr><th scope="col">Layer</th><th scope="col">What it does</th><th scope="col">Human role</th></tr></thead>
+    <p class="eyebrow">02 · The trial ontology</p>
+    <h2 id="sec-ontology">Give the trial one shared model</h2>
+    <p>An ontology is a shared, explicit model of a domain: the kinds of things that exist, their properties, and the relationships between them. Operational coordination in a trial depends on such a model, whether or not it is written down.</p>
+    <p>A start-up document belongs to a site. A site is led by an investigator. An investigator delegates tasks to staff. A milestone depends on a regulatory packet being complete. A packet is complete only if its documents meet the requirements of the governing SOP. Everyone involved knows these relationships. The difficulty is that they are held in people’s heads and in separate trackers, so each system and each spreadsheet keeps a partial, informal version.</p>
+    <p>A trial ontology writes the model down. It defines entities such as:</p>
+    <ul>
+     <li><strong>Studies</strong>, with their protocols and amendments.</li>
+     <li><strong>Sites</strong>, and the investigators who lead them.</li>
+     <li><strong>Staff</strong>, and the tasks delegated to them.</li>
+     <li><strong>Governing documents and their versions</strong>: protocols, SOPs, consent forms, regulatory documents.</li>
+     <li><strong>Milestones</strong>, such as site activation.</li>
+     <li><strong>Regulatory packets</strong>, and the documents they require.</li>
+    </ul>
+    <p>It also defines typed relationships and dependencies between them: <em>belongs to</em>, <em>delegated by</em>, <em>required by</em>, <em>supersedes</em>, <em>depends on</em>, <em>blocks</em>. A revised consent form <em>supersedes</em> the previous version. A missing regulatory document <em>blocks</em> a milestone. A delegated task is held by a staff member <em>delegated by</em> the investigator.</p>
+    <p>With the entities and relationships defined, trial state can be derived from daily work. Whether a document is current, whether a packet is complete, and which milestone is blocked follow from the documents and decisions recorded against the ontology, rather than from a status tracker that someone updates separately.</p>
+    <div class="pull"><p>Derived state can be checked against its sources. A manually maintained status cannot.</p></div>
+
+    <p class="eyebrow">03 · Executable graphs</p>
+    <h2 id="sec-graphs">Turn the rules into something people can inspect</h2>
+    <p>The ontology describes what a trial consists of. The rules that govern it still have to be represented. Protocols and SOPs express procedures as prose, tables and cross-references. Representing them as graphs makes their structure explicit.</p>
+    <p>Nodes represent conditions (“when a revised consent form receives IRB approval”), checks (“each affected participant signed the current version”), schedules and time windows, roles responsible for a step, and actions such as drafting a notice or flagging an item for review. Edges represent the order of steps, dependencies between them, and the conditions under which a branch applies.</p>
+
+    <figure class="exhibit">
+     <p class="k">Exhibit · An example SOP clause as a rule</p>
+     <div class="ex-grid">
+      <blockquote class="ex-clause"><p>“For IND studies, every sub-investigator on Form 1572 must appear on the delegation log, and delegated investigator-level staff must appear on the current 1572.”</p></blockquote>
+      <div class="ex-rule"><dl>
+       <div><dt>Condition</dt><dd>1572 or delegation log changes (IND study)</dd></div>
+       <div><dt>Check</dt><dd>1572 sub-investigators on the log, and the reverse</dd></div>
+       <div><dt>Action</dt><dd><code>flag(reg_coord, pi)</code></dd></div>
+       <div><dt>Source</dt><dd>the clause on the left</dd></div>
+      </dl></div>
+     </div>
+     <figcaption>Illustrative example, in the same form as the examples on the Nytel homepage. The clause states a two-way consistency requirement; the rule names when it applies, what is checked, who is flagged, and the text it came from.</figcaption>
+    </figure>
+
+    <p>The example shows what changes. The clause is a two-way requirement: sub-investigators listed on Form 1572 must be on the delegation log, and investigator-level staff on the log must be on the current 1572. Read as prose, the second direction is easy to miss. As a rule, both directions are explicit, together with the trigger (a change to either document, in an IND study) and the people who should see a discrepancy.</p>
+    <p>Each node stays linked to the governing text it came from, so a reviewer can move from a rule to the clause that states it, and from a clause to the rules derived from it. This link is what allows a finding to be explained by citing the governing document rather than the system’s own interpretation.</p>
+    <p>The graph is inspectable by the people who know the procedures. They read it against the source document, critique it, correct misreadings, and approve it before it governs any work. A graph that has not been reviewed is a proposal, not a rule.</p>
+    <p>The same representation supports several operational uses:</p>
+    <ul>
+     <li><strong>Study build.</strong> The protocol’s schedule of activities, assessments and rules become structured study and EDC build specifications, with less manual transcription.</li>
+     <li><strong>Document QC.</strong> Regulatory and start-up documents are checked against the graph derived from the team’s own SOPs, with source-backed evidence.</li>
+     <li><strong>Site start-up.</strong> Dependencies between documents, packets and milestones show what is complete, what needs attention and what blocks activation.</li>
+    </ul>
+
+    <figure class="wp-fig">
+     <p class="k">Figure 1 · From governing documents to reviewed outcomes</p>
+     <svg class="fig-wide" viewBox="0 0 700 520" role="img" aria-labelledby="figd-t figd-d" xmlns="http://www.w3.org/2000/svg">
+   <title id="figd-t">From governing documents to reviewed outcomes</title>
+   <desc id="figd-d">Protocols, SOPs and regulatory checklists are mapped onto the trial ontology and represented as an executable graph linked to its source text. People review and approve the graph. Deterministic checks run against the approved graph, and findings, drafts and uncertain cases go to human review and approval.</desc>
+   <rect x="0" y="10" width="210" height="104" rx="2" fill="#FFFFFF" stroke="#655B5F" stroke-width="1"/>
+   <text x="16" y="34" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" letter-spacing="1" fill="#7A1A2A">1 · GOVERNING DOCUMENTS</text>
+   <text x="16" y="56" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">Protocols, SOPs and</text>
+   <text x="16" y="75" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">regulatory checklists</text>
+   <path d="M210 62 H238" stroke="#655B5F" stroke-width="1.2" fill="none"/><path d="M237 57 L244 62 L237 67 Z" fill="#655B5F"/>
+   <rect x="245" y="10" width="210" height="104" rx="2" fill="#FFFFFF" stroke="#655B5F" stroke-width="1"/>
+   <text x="261" y="34" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" letter-spacing="1" fill="#7A1A2A">2 · TRIAL ONTOLOGY</text>
+   <text x="261" y="56" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">Studies, sites, roles,</text>
+   <text x="261" y="75" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">documents, milestones,</text>
+   <text x="261" y="94" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">dependencies</text>
+   <path d="M455 62 H483" stroke="#655B5F" stroke-width="1.2" fill="none"/><path d="M482 57 L489 62 L482 67 Z" fill="#655B5F"/>
+   <rect x="490" y="10" width="210" height="104" rx="2" fill="#FFFFFF" stroke="#7A1A2A" stroke-width="1.5"/>
+   <text x="506" y="34" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" letter-spacing="1" fill="#7A1A2A">3 · EXECUTABLE GRAPH</text>
+   <text x="506" y="56" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">Conditions, checks,</text>
+   <text x="506" y="75" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">schedules, roles, actions;</text>
+   <text x="506" y="94" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">linked to source text</text>
+   <path d="M595 114 V150 H350" stroke="#655B5F" stroke-width="1.2" fill="none" stroke-dasharray="4 4"/>
+   <path d="M350 150 V169" stroke="#655B5F" stroke-width="1.2" fill="none"/><path d="M345 168 L350 175 L355 168 Z" fill="#655B5F"/>
+   <rect x="140" y="177" width="420" height="80" rx="2" fill="#FFFFFF" stroke="#7A1A2A" stroke-width="1.5"/>
+   <text x="156" y="201" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" letter-spacing="1" fill="#7A1A2A">REVIEWED AND APPROVED GRAPH</text>
+   <text x="156" y="223" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">People inspect the graph against the source text,</text>
+   <text x="156" y="242" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">correct it, and approve it before it governs work</text>
+   <path d="M350 257 V284" stroke="#655B5F" stroke-width="1.2" fill="none"/><path d="M345 283 L350 290 L355 283 Z" fill="#655B5F"/>
+   <rect x="140" y="292" width="420" height="80" rx="2" fill="#FFFFFF" stroke="#655B5F" stroke-width="1"/>
+   <text x="156" y="316" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" letter-spacing="1" fill="#7A1A2A">4 · DETERMINISTIC CHECKS</text>
+   <text x="156" y="338" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">Rule evaluation, cross-document checks and</text>
+   <text x="156" y="357" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">state transitions; same inputs and rules, same result</text>
+   <path d="M350 372 V399" stroke="#655B5F" stroke-width="1.2" fill="none"/><path d="M345 398 L350 405 L355 398 Z" fill="#655B5F"/>
+   <rect x="140" y="407" width="420" height="100" rx="2" fill="#FFFFFF" stroke="#7A1A2A" stroke-width="1.5"/>
+   <text x="156" y="431" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" letter-spacing="1" fill="#7A1A2A">5 · HUMAN REVIEW AND APPROVAL</text>
+   <text x="156" y="453" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">Findings, proposals and drafts go to the team;</text>
+   <text x="156" y="472" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">ambiguous or uncertain cases escalate to a person;</text>
+   <text x="156" y="491" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">every check, review and decision is logged</text>
+   <text x="360" y="167" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" fill="#655B5F">proposed graph</text>
+  </svg>
+     <svg class="fig-narrow" viewBox="0 0 360 806" role="img" aria-labelledby="figm-t figm-d" xmlns="http://www.w3.org/2000/svg">
+   <title id="figm-t">From governing documents to reviewed outcomes</title>
+   <desc id="figm-d">Protocols, SOPs and regulatory checklists are mapped onto the trial ontology and represented as an executable graph linked to its source text. People review and approve the graph. Deterministic checks run against the approved graph, and findings, drafts and uncertain cases go to human review and approval.</desc>
+   <rect x="0" y="0" width="360" height="67" rx="2" fill="#FFFFFF" stroke="#655B5F" stroke-width="1"/>
+   <text x="16" y="24" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" letter-spacing="1" fill="#7A1A2A">1 · GOVERNING DOCUMENTS</text>
+   <text x="16" y="46" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">Protocols, SOPs and regulatory checklists</text>
+   <path d="M180 86 V105" stroke="#655B5F" stroke-width="1.2" fill="none"/><path d="M175 104 L180 111 L185 104 Z" fill="#655B5F"/>
+   <rect x="0" y="113" width="360" height="86" rx="2" fill="#FFFFFF" stroke="#655B5F" stroke-width="1"/>
+   <text x="16" y="137" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" letter-spacing="1" fill="#7A1A2A">2 · TRIAL ONTOLOGY</text>
+   <text x="16" y="159" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">Studies, sites, roles, documents,</text>
+   <text x="16" y="178" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">milestones, dependencies</text>
+   <path d="M180 218 V237" stroke="#655B5F" stroke-width="1.2" fill="none"/><path d="M175 236 L180 243 L185 236 Z" fill="#655B5F"/>
+   <rect x="0" y="245" width="360" height="86" rx="2" fill="#FFFFFF" stroke="#7A1A2A" stroke-width="1.5"/>
+   <text x="16" y="269" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" letter-spacing="1" fill="#7A1A2A">3 · EXECUTABLE GRAPH</text>
+   <text x="16" y="291" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">Conditions, checks, schedules, roles,</text>
+   <text x="16" y="310" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">actions; linked to source text</text>
+   <path d="M180 350 V369" stroke="#655B5F" stroke-width="1.2" fill="none"/><path d="M175 368 L180 375 L185 368 Z" fill="#655B5F"/>
+   <rect x="0" y="377" width="360" height="105" rx="2" fill="#FFFFFF" stroke="#7A1A2A" stroke-width="1.5"/>
+   <text x="16" y="401" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" letter-spacing="1" fill="#7A1A2A">REVIEWED AND APPROVED GRAPH</text>
+   <text x="16" y="423" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">People inspect the graph against the</text>
+   <text x="16" y="442" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">source text, correct it, and approve it</text>
+   <text x="16" y="461" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">before it governs work</text>
+   <path d="M180 520 V539" stroke="#655B5F" stroke-width="1.2" fill="none"/><path d="M175 538 L180 545 L185 538 Z" fill="#655B5F"/>
+   <rect x="0" y="547" width="360" height="105" rx="2" fill="#FFFFFF" stroke="#655B5F" stroke-width="1"/>
+   <text x="16" y="571" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" letter-spacing="1" fill="#7A1A2A">4 · DETERMINISTIC CHECKS</text>
+   <text x="16" y="593" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">Rule evaluation, cross-document checks</text>
+   <text x="16" y="612" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">and state transitions; same inputs and</text>
+   <text x="16" y="631" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">rules, same result</text>
+   <path d="M180 690 V709" stroke="#655B5F" stroke-width="1.2" fill="none"/><path d="M175 708 L180 715 L185 708 Z" fill="#655B5F"/>
+   <rect x="0" y="717" width="360" height="86" rx="2" fill="#FFFFFF" stroke="#655B5F" stroke-width="1"/>
+   <text x="16" y="741" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" letter-spacing="1" fill="#7A1A2A">5 · HUMAN REVIEW AND APPROVAL</text>
+   <text x="16" y="763" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">Findings, proposals and drafts go to the</text>
+   <text x="16" y="782" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#241A1C">team; uncertain cases escalate to a person</text>
+  </svg>
+     <figcaption>Figure 1. Governing documents are mapped onto the trial ontology and represented as an executable graph. People approve the graph before it governs work. Deterministic checks run against the approved graph, and their outputs go to human review and approval.</figcaption>
+    </figure>
+
+    <p class="eyebrow">04 · Deterministic execution</p>
+    <h2 id="sec-deterministic">Models read; deterministic rules check</h2>
+    <p>Language models are probabilistic. Given the same document, a model can produce different readings or different wording, and it can produce a plausible statement that the document does not support.</p>
+    <p>For drafting and for reading unstructured text, that is useful. Protocols and SOPs are long, inconsistently formatted, and full of cross-references; models can help turn them into a proposed graph and help draft the text of a request.</p>
+    <p>For deciding whether a regulated requirement is met, it is not sufficient on its own. A check whose result can vary between runs, or that cannot be tied to a rule, is difficult to verify or defend. If a finding cannot be reproduced, a reviewer has no way to tell whether it was right.</p>
+    <p>The executable trial separates the two kinds of work. Language models assist with reading unstructured documents and drafting text. Rule evaluation, cross-document checks and state transitions run deterministically against the reviewed graph: the same inputs and the same approved rules give the same result.</p>
+    <p>Take the 1572 example again. A model can help read the form and the delegation log and propose which names appear on each. Whether the two lists agree is then a deterministic comparison against the approved rule, not a judgment the model makes afresh each time. The finding names the rule, the clause the rule came from, and the documents compared.</p>
+    <p>Because each check is an evaluation of a reviewed rule, every finding is reproducible and traceable to the governing clause and the source document that supports it. Cases that are ambiguous, incomplete or uncertain are not decided automatically; they escalate to a person.</p>
+    <div class="pull"><p>A finding is only as defensible as the rule behind it, and the rule is only as good as the review it received.</p></div>
+
+    <p class="eyebrow">05 · People and systems</p>
+    <h2 id="sec-human">People decide; existing systems stay</h2>
+    <p><strong>Human review.</strong> People review and approve the graphs derived from protocols and SOPs. Proposals and drafts, such as draft requests to sites, stay under human review and approval before anything is sent or finalized. Nytel does not send communications on its own.</p>
+    <p><strong>Existing systems.</strong> The executable trial works alongside existing eTMF, CTMS and EDC systems without rip-and-replace. Direct write-back to those systems is on the roadmap, not available today.</p>
+    <p><strong>Traceability.</strong> Every check, review and decision is logged so teams can see what happened and why, and which governing clause a finding relies on.</p>
+    <p><strong>Who it is for.</strong> Nytel is built for sponsor, CRO and academic clinical trial teams. Partners: <a href="https://www.pcctc.org/about/">PCCTC</a> (Prostate Cancer Clinical Trials Consortium) and <a href="https://poeticphase1.org">POETIC</a> (Pediatric Oncology Experimental Therapeutics Investigators’ Consortium).</p>
+
+    <p class="eyebrow">06 · Summary</p>
+    <h2 id="sec-comparison">What changes when the rules can be run</h2>
+    <div class="table-scroll" role="region" aria-label="Table 1: Static PDFs and manual trackers compared with the executable trial" tabindex="0">
+     <table id="tbl-comparison">
+      <caption><span class="tn">Table 1:</span> Static PDFs and manual trackers compared with the executable trial.</caption>
+      <thead><tr><th scope="col">Aspect</th><th scope="col">Static PDFs and manual trackers</th><th scope="col">Executable trial</th></tr></thead>
       <tbody>
-       <tr><td><strong>1. Understanding</strong></td><td>Compiles unstructured trial documents into structured, reviewable representations: SOP-IR for SOPs and USDMX for protocols.</td><td>Accept, reject or comment on the compiled document; Nytel revises it.</td></tr>
-       <tr><td><strong>2. State tracking</strong></td><td>Keeps a shared trial-state database of sites, start-up packets, findings, SOPs, protocols and decisions.</td><td>Review findings and record decisions.</td></tr>
-       <tr><td><strong>3. Action</strong></td><td>Prepares proposals and drafts, such as draft site requests.</td><td>People review, approve and send from their own mail.</td></tr>
-       <tr><td><strong>4. Logging</strong></td><td>Writes a tamper-evident, hash-chained audit trail of compilations, reviews, approvals, runs and downloads.</td><td>Inspect and trace any result back to its source.</td></tr>
+       <tr><td><strong>Representation</strong></td><td>Rules in prose, tables and cross-references; status kept in separate spreadsheets and trackers.</td><td>Rules as inspectable graphs over a shared trial ontology; state derived from daily work.</td></tr>
+       <tr><td><strong>Verification</strong></td><td>People interpret requirements and re-check documents by hand; results depend on who checks and when.</td><td>Checks evaluated deterministically against the reviewed graph; the same inputs and rules give the same result.</td></tr>
+       <tr><td><strong>Traceability</strong></td><td>The link between a finding and the governing clause is reconstructed when questioned.</td><td>Every finding links to the governing clause and the source document it relies on.</td></tr>
+       <tr><td><strong>Human control</strong></td><td>Decisions and approvals recorded across emails, trackers and documents.</td><td>People review and approve graphs, proposals and drafts; ambiguous or uncertain cases escalate to a person; reviews and decisions are logged.</td></tr>
       </tbody>
      </table>
     </div>
-    <h3 id="sec-sop-ir">SOP-IR and the review loop</h3>
-    <p>Nytel imports SOP folders and detects changed files by their SHA-256 hash. It compiles SOP PDFs into executable SOP-IR graphs. The reviewer sees the graph beside the PDF, with source boxes linking each part of the graph to the text it came from, and responds with accept, reject or a comment. Nytel revises the graph from that feedback, and the reviewer can record an internal approval. Internal approval is an internal record only; it is not a 21 CFR Part 11 electronic signature.</p>
-    <h3 id="sec-usdmx">Protocols and USDMX</h3>
-    <p>The protocol-to-EDC engine reads a protocol PDF and extracts the schedule of activities, forms, fields and edit-check rules into CDISC USDM 4.0 / USDMX, CDISC ODM 1.3.2 and an Excel workbook. It uses two independent readers and code-checked retry loops, and cached replays make runs repeatable.</p>
-    <h3 id="sec-models">Models read, code checks</h3>
-    <p>Language models read documents and draft text. Checks against reviewed SOP-IR rules run in code, so each result can be traced to the rule and the cited page. Uncertain findings go to a person.</p>
-    <h3 id="sec-gateway">Controlled model gateway</h3>
-    <p>Model calls go through a controlled model gateway that supports a customer’s own model gateway and AWS Bedrock. The gateway logs file hashes, never document contents.</p>
-
-    <h2 id="sec-built">What the Workbench Does Today</h2>
-    <div class="table-scroll" role="region" aria-label="Table 2: Built today and roadmap" tabindex="0">
-     <table id="tbl-built">
-      <caption><span class="tn">Table 2:</span> Built today and roadmap.</caption>
-      <thead><tr><th scope="col">Area</th><th scope="col">Status</th><th scope="col">What it covers</th></tr></thead>
-      <tbody>
-       <tr><td><strong>Local-first desktop workbench</strong></td><td>Built</td><td>SOPs, site activation and packet QC, protocol-to-EDC, and trial chat in one window, without replacing eTMF, EDC or CTMS.</td></tr>
-       <tr><td><strong>SOP-IR compilation and review loop</strong></td><td>Built</td><td>SOP folder import with SHA-256 change detection; SOP PDFs compiled into SOP-IR graphs; graph reviewed beside the PDF; accept, reject, comment, revise; internal approval.</td></tr>
-       <tr><td><strong>Start-up packet QC and site activation</strong></td><td>Built</td><td>Packets ingested from local folders and read-only cloud drives (Dropbox, Box); documents split and classified; evidence-backed checks against SOP-IR rules with PDF citations; findings triaged; site readiness tracked; draft site requests generated.</td></tr>
-       <tr><td><strong>Protocol-to-EDC engine</strong></td><td>Built</td><td>Schedule of activities, forms, fields and edit-check rules extracted into CDISC USDM 4.0 / USDMX, ODM 1.3.2 and an Excel workbook.</td></tr>
-       <tr><td><strong>Grounded trial chat</strong></td><td>Built</td><td>Questions answered over trial state and SOPs; reads and proposes only.</td></tr>
-       <tr><td><strong>Controlled model gateway</strong></td><td>Built</td><td>Customer model gateways and AWS Bedrock; logs file hashes, never document contents.</td></tr>
-       <tr><td><strong>Hash-chained audit trail</strong></td><td>Built</td><td>Tamper-evident record of compilations, reviews, approvals, runs and downloads.</td></tr>
-       <tr><td><strong>Roadmap</strong></td><td>Roadmap</td><td>Direct write-back to eTMF, CTMS and EDC; a cross-study standard eCRF library; a forwarded trial inbox; a multi-trial shared library; progressive autonomy based on how often people change proposals.</td></tr>
-      </tbody>
-     </table>
-    </div>
-
-    <h2 id="sec-integration">Integration Strategy</h2>
-    <p>Nytel sits on top of the tools a team already uses and does not replace eTMF, EDC or CTMS. Today the workbench reads from local folders, email and read-only cloud drives such as Dropbox and Box. Direct connections to eTMF, EDC and CTMS, and write-back into those systems, are later steps; direct write-back is on the roadmap.</p>
-    <div class="table-scroll" role="region" aria-label="Table 3: Sources and outputs" tabindex="0">
-     <table>
-      <caption><span class="tn">Table 3:</span> Sources the workbench reads today, and what it produces.</caption>
-      <thead><tr><th scope="col">Source or system</th><th scope="col">Mode today</th><th scope="col">Examples</th></tr></thead>
-      <tbody>
-       <tr><td>Local folders</td><td>Read</td><td>SOP folders, site start-up packets, protocol PDFs</td></tr>
-       <tr><td>Cloud drives (Dropbox, Box)</td><td>Read-only</td><td>Site start-up packets</td></tr>
-       <tr><td>Email</td><td>Read; drafts only</td><td>Draft site requests that people send from their own mail</td></tr>
-       <tr><td>eTMF, EDC, CTMS</td><td>Later; write-back on the roadmap</td><td>No write-back today</td></tr>
-      </tbody>
-     </table>
-    </div>
-    <p>Because the workbench is local-first, trial documents stay on the user’s computer, and the model gateway records file hashes rather than document contents. Working where the documents already are means a team can start without API credentials or changes to partner systems.</p>
-
-    <h2 id="sec-operations">Operations: Site Activation, Drafts, and Quality</h2>
-    <p>Site activation, the stretch from collecting a site’s essential documents to the site going live, shows how the layers fit together. The start-up packet QC and site activation workbench ingests packets, splits and classifies the documents, and runs evidence-backed checks against the reviewed SOP-IR rules. Each finding cites the PDF pages it relies on. Staff triage findings and track site readiness, and Nytel generates draft site requests for missing or deficient items. People review, approve and send those drafts from their own mail; Nytel does not send email on its own.</p>
-    <h3 id="sec-quality">Quality</h3>
-    <p>QC rules come from the team’s own SOPs, compiled into SOP-IR and reviewed by people before use. Typical checks include cross-document consistency, such as whether every sub-investigator on Form FDA 1572 appears on the delegation of authority log, document currency, signatures and expiry dates. Because each rule keeps its link to the SOP text, a reviewer can see why a check exists, and each finding shows the pages it relies on. Findings that code cannot settle go to a person.</p>
-
-    <h2 id="sec-product">Product Direction</h2>
-    <p>Nytel serves teams running investigator-initiated trials (IITs), as well as CROs, sponsors and other trials. The direction is one workbench for the daily work of a trial, where documents are compiled once into reviewed structures, checks run against those structures, and trial state builds up from the work itself. Each workflow added later reuses the same representations, the same trial state and the same audit trail.</p>
-    <p>Roadmap items, not available today: direct write-back to eTMF, CTMS and EDC; a cross-study standard eCRF library; a forwarded trial inbox; a multi-trial shared library; and progressive autonomy, where more routine proposals could proceed with less review based on how often people change them.</p>
-
-    <h2 id="sec-questions">Questions and Answers</h2>
-    <dl class="defs">
-     <div><dt>Does Nytel replace eTMF, EDC or CTMS?</dt><dd>No. Nytel sits on top of the tools a team already uses and works alongside eTMF, EDC and CTMS.</dd></div>
-     <div><dt>Does Nytel write back to those systems?</dt><dd>Not today. Direct write-back to eTMF, CTMS and EDC is on the roadmap.</dd></div>
-     <div><dt>Does Nytel send email on its own?</dt><dd>No. Nytel prepares proposals and drafts. People review, approve and send them from their own mail.</dd></div>
-     <div><dt>Is internal approval an electronic signature?</dt><dd>No. Internal approval in the SOP-IR review loop is an internal record, not a 21 CFR Part 11 electronic signature.</dd></div>
-    </dl>
-    <p class="wp-meta">Suggested citation: Nytel. Nytel: The OS of Trials. Compiling SOPs and Protocols into Reviewable, Executable Structures. Updated December 18, 2026. https://nytel.ai/whitepaper.html</p>
+    <p>The executable trial does not remove judgment from clinical operations. It moves judgment to where it matters: reviewing the rules once, and deciding the cases the rules cannot settle.</p>
+    <p class="wp-meta">Suggested citation: Nytel. {title}. Updated December 18, 2026. https://nytel.ai/whitepaper.html</p>
   </article>
  </div>
 

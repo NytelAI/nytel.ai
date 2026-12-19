@@ -238,3 +238,9 @@ footer { font-size:12px; }
 .group.wide { border-top: 1px solid var(--rule); padding-top: var(--s5); }
 @media (min-width: 861px) { .group.wide ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--s5); } }
 @media (max-width: 860px) { .group.wide ul { grid-template-columns: 1fr; } }
+
+/* Dec 18 2026 preview: executable trial framing, three pillars and three how-it-works points */
+.groups.pillars { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.groups.pillars .ds { margin-top:var(--s2); }
+@media (max-width: 860px) { .groups.pillars { grid-template-columns:1fr; } }
+@media (min-width: 721px) { .hiw-3 .stations { grid-template-columns:repeat(3,minmax(0,1fr)); } .hiw-3 .stations p { max-width:32ch; } }
