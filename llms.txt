@@ -1,14 +1,14 @@
 # Nytel
 
-> Trials, on time. Building the executable trial. Nytel turns clinical trial protocols, SOPs, and regulatory checklists into live, verifiable workflows on top of the systems your team already uses. Built for sponsor, CRO, and academic clinical trial teams. Co-founded by Matthew Wamsley (CEO) and Vadim Sokolov (CSO).
+> Trials, on time. The executable trial. Nytel turns clinical trial protocols, SOPs, and regulatory checklists into live, verifiable workflows on top of the systems your team already uses. Built for sponsor, CRO, and academic clinical trial teams. Co-founded by Matthew Wamsley (CEO) and Vadim Sokolov (CSO).
 
 ## Pages
-- [Home](https://nytel.ai/): Building the executable trial: what Nytel is building, how it works, co-founders, partners, and contact.
+- [Home](https://nytel.ai/): The executable trial: what Nytel has built, how it works, co-founders, partners, and contact.
 - [Whitepaper](https://nytel.ai/whitepaper.html): Building the executable trial. A conceptual paper on the trial ontology, executable graphs of protocols and SOPs, deterministic execution with language models reading and deterministic rules checking, and human review and system boundaries.
 - [Privacy policy](https://nytel.ai/privacy): How Nytel handles information.
 - [Terms of service](https://nytel.ai/terms): Terms of service for using Nytel.
 
-## What we're building
+## What we've built
 - Protocol to study build: Turning trial protocols into structured study and EDC build specifications faster, with less manual transcription.
 - SOP-driven document QC: Checking regulatory and start-up documents against your own procedures with clear, source-backed evidence.
 - Site start-up and trial readiness: Giving sponsor, CRO, and academic trial teams a clear view of what is complete, what needs attention, and what blocks activation, without replacing eTMF, CTMS, or EDC.
