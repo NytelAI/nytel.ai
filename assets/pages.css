@@ -1,0 +1,92 @@
+/* Nytel unlisted preview pages: blog post and vision.
+   Tokens and chrome come from nytel.ai (fonts.css, chrome.css). Layout follows river.ai/vision and river.ai post pages. */
+
+:root {
+  --paper: #F3F4F5;
+  --hair: #E3E6E9;
+  --line: #D5D9DF;
+  --ink: #241A1C;
+  --muted: #655B5F;
+  --maroon: #7A1A2A;
+  --wine: #4A1220;
+  --slate: #5B6B7A;
+}
+
+body { background: var(--paper); color: var(--ink); }
+.wrap { max-width: 1200px; }
+
+/* Header: same as nytel.ai, plus links only to real separate pages */
+header.site nav a[aria-current=page] { color: var(--maroon); font-weight: 500; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+.preview-note { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- Blog post (river.ai post layout: eyebrow, title, single reading column) ---------- */
+.post { max-width: 760px; margin: 0 auto; padding: 96px 0 120px; }
+.post .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--maroon); margin-bottom: 20px; }
+.post h1 { font-weight: 300; font-size: clamp(40px, 2rem + 2.6vw, 64px); line-height: 1.04; letter-spacing: -.03em; margin-bottom: 48px; }
+.post p { font-size: 18px; line-height: 1.72; color: var(--ink); margin-bottom: 26px; }
+.post p strong { font-weight: 600; color: var(--maroon); }
+.post .close-line { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); font-size: clamp(22px, 1.1rem + .6vw, 28px); line-height: 1.35; font-weight: 300; letter-spacing: -.015em; color: var(--ink); }
+
+/* ---------- Vision ---------- */
+.v-hero { padding: 128px 0 120px; }
+.v-hero h1 { font-weight: 300; font-size: clamp(48px, 2.2rem + 4.2vw, 96px); line-height: 1; letter-spacing: -.035em; margin: 0 0 28px; }
+.v-hero .tagline { font-size: clamp(22px, 1.1rem + .9vw, 32px); line-height: 1.3; font-weight: 300; letter-spacing: -.015em; color: var(--maroon); font-style: normal; }
+
+.v-belief { padding: 0 0 112px; }
+.v-belief .cols { display: block; max-width: 720px; }
+.v-prose p { font-size: 19px; line-height: 1.7; color: var(--muted); margin-bottom: 24px; }
+.v-prose p:first-child { color: var(--ink); }
+.v-prose p:last-child { margin-bottom: 0; }
+
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 96px; border-top: 1px solid var(--line); }
+.pillar { padding: 40px 40px 0 0; }
+.pillar + .pillar { border-left: 1px solid var(--line); padding-left: 40px; }
+.pillar img { display: block; width: 32px; height: 32px; margin-bottom: 28px; }
+.pillar h2 { font-weight: 500; font-size: 20px; line-height: 1.3; letter-spacing: -.01em; margin: 0 0 12px; }
+/* Two-line heading slot so the three pillar paragraphs start on the same line. */
+@media (min-width: 901px) {
+  .pillar h2 { min-height: 2.6em; }
+}
+.pillar p { font-size: 16px; line-height: 1.6; color: var(--muted); max-width: 34ch; }
+
+/* Dark band: How We're Building AI for Clinical Trials. Four items as text, no card graphic. */
+.v-stack { background: var(--wine); color: var(--paper); padding: 112px 0 104px; }
+.v-stack .head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 96px; align-items: end; margin-bottom: 64px; }
+.v-stack h2 { font-weight: 300; font-size: clamp(32px, 1.4rem + 1.8vw, 52px); line-height: 1.08; letter-spacing: -.025em; margin: 0; color: var(--paper); }
+.v-stack .head p { font-size: 18px; line-height: 1.65; color: #D5D9DF; margin: 0; }
+.layers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid rgba(243, 244, 245, .18); border-radius: 16px; overflow: hidden; }
+.layer { padding: 40px 40px 44px; }
+.layer:nth-child(2n) { border-left: 1px solid rgba(243, 244, 245, .18); }
+.layer:nth-child(n+3) { border-top: 1px solid rgba(243, 244, 245, .18); }
+.layer h3 { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #CFA962; margin: 0 0 18px; } /* gold, inset inside #4A1220 only */
+.layer h4 { font-weight: 500; font-size: 22px; line-height: 1.3; letter-spacing: -.01em; color: var(--paper); margin: 0 0 12px; }
+.layer p { font-size: 16px; line-height: 1.65; color: #D5D9DF; margin: 0; max-width: 52ch; }
+
+.v-end { padding: 120px 0 128px; text-align: center; }
+.v-end p { font-weight: 300; font-size: clamp(30px, 1.3rem + 1.8vw, 52px); line-height: 1.15; letter-spacing: -.025em; max-width: 22ch; margin: 0 auto; color: var(--ink); }
+
+@media (max-width: 900px) {
+  .v-stack .head { grid-template-columns: 1fr; gap: 24px; }
+  .pillars { grid-template-columns: 1fr; margin-top: 64px; }
+  .pillar, .pillar + .pillar { padding: 32px 0; border-left: 0; }
+  .pillar + .pillar { border-top: 1px solid var(--line); }
+  .pillar img { margin-bottom: 20px; }
+  .pillar p { max-width: 60ch; }
+  .layers { grid-template-columns: 1fr; }
+  .layer { padding: 32px 28px 34px; }
+  .layer:nth-child(2n) { border-left: 0; }
+  .layer + .layer { border-top: 1px solid rgba(243, 244, 245, .18); }
+}
+@media (max-width: 720px) {
+  .post { padding: 56px 0 72px; }
+  .post h1 { margin-bottom: 32px; }
+  .post p { font-size: 17px; }
+  .v-hero { padding: 72px 0 64px; }
+  .v-belief { padding-bottom: 72px; }
+  .v-stack { padding: 72px 0 64px; }
+  .v-stack .head { margin-bottom: 40px; }
+  .v-end { padding: 72px 0 80px; }
+}
+
+.layer-icon{display:block;width:32px;height:32px;margin:0 0 14px}

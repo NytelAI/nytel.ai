@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#D5D9DF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Learning and Personalization: two review views, one ordered by exceptions, one by the source document -->
+  <rect x="3.5" y="6" width="11" height="20" rx="1.8"/>
+  <rect x="17.5" y="6" width="11" height="20" rx="1.8"/>
+  <path d="M6.5 10.5h5"/>
+  <path d="M6.5 14.5h3"/>
+  <path d="M6.5 18.5h4"/>
+  <path d="M20.5 10.5h2.2v3h-2.2z"/>
+  <path d="M24.3 11.2h1.4M24.3 12.9h1.4"/>
+  <path d="M20.5 17h5"/>
+  <path d="M20.5 21h3.5"/>
+</svg>
